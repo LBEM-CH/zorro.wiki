@@ -1,0 +1,22 @@
+### Can I use my favorite Python distribution?
+
+In general, yes, but it may be (much) slower. `pyFFTW` should be linked to an `FFTW` compiled with all optimizations enabled (especially SSE, SSE2 instructions and multi-threading). Having our `numexprz` package (which is compatible with `float32` and not `float64`) is also important for CPU based computation.  We are working on a `numexpr-3.0` branch which hopefully will remove `numexprz` from `zorro` in the future (https://github.com/robbmcleod/numexpr/tree/numexpr-3.0).  
+
+### Do I have to use a mask?
+
+Yes, otherwise you should use a phase correlation algorithm as they are more computationally efficient.  Zero-padding is the typical way to make a mask, if you merely want to reduce intensity variation and fixed-pattern noise correlation artifacts.  
+
+### What shape can my mask be?
+
+Masks do not have to be rectangular, but they should in general be binary (composed of 0s and 1s), reasonably smooth and not have overly small elements. I.e. you can mask out a 100 pixel area in the middle of the image, but masking single pixels will not produce the desired results.  This is due to sampling issues between real-space and reciprocal-space (ringing artifacts). Ideally around 10-20% of your total pixels should be mask pixels to limit the dynamic range issues that can result with single-precision reals ('float32').  
+
+In masks can be designed in-advance for segmented detectors, beamstops, and other apertures/vignettes in the field-of-view and loaded through the interface.
+
+### How can the result be computed faster?
+
+1. Use a `fouCrop` value.  `UnBlur` for example automatically Fourier crops your Fourier spectra to `[1024,1024]`.  In general, `zorro` is better at dealing with high-frequency information.  We typically use `fouCrop = [3072,3072]` which at a magnification of about x30k on a Gatan K-2 still permits the carbon and ice  rings to contribute to the alignment.
+2. Use 'auto' with a correlation-threshold to limit the number of images that are correlated to significant ones, or 'diag' with diagWith = 5 or so. For movies with large frame counts this can reduce the problem size greatly.
+3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier', as they are faster.  
+4. Use a cluster environment.
+5. Turn off things such as dose filtering and `CTFFIND4`.
+6. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve multithreading and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr` virtual machine. 
