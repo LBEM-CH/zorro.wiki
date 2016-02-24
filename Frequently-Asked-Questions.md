@@ -8,7 +8,7 @@ Yes, otherwise you should use a phase correlation algorithm as they are more com
 
 ### What shape can my mask be?
 
-Masks do not have to be rectangular, but they should in general be binary (composed of 0s and 1s), reasonably smooth and not have overly small elements. I.e. you can mask out a 100 pixel area in the middle of the image, but masking single pixels will not produce the desired results.  This is due to sampling issues between real-space and reciprocal-space (ringing artifacts). Ideally around 10-20% of your total pixels should be mask pixels to limit the dynamic range issues that can result with single-precision reals ('float32').  
+Masks do not have to be rectangular, but they should preferably be binary (composed of 0s and 1s, although soft masks _are_ possible), reasonably smooth and not have overly small elements. I.e. you can mask out a 100 pixel area in the middle of the image, but masking single pixels will not produce the desired results.  This is due to sampling issues between real-space and reciprocal-space (ringing artifacts). Ideally around 10-20% of your total pixels should be mask pixels to limit the dynamic range issues that can result with single-precision reals ('float32').  
 
 In masks can be designed in-advance for segmented detectors, beamstops, and other apertures/vignettes in the field-of-view and loaded through the interface.
 
