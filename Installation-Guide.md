@@ -58,7 +58,7 @@ Alternatively, it may be built from the Github source:
 
 https://github.com/hgomersall/pyFFTW
 
-# Step 3: 
+# Step 3: Install Zorro
 
 Install `zorro` using the wheel appropriate to your OS.  With your Python installation bin directory in your system path, start a terminal and type:
 
