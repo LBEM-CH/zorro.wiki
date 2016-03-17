@@ -26,7 +26,7 @@ For Windows, Christoph Gohlke maintains a large repository for scientific Python
 
 http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
-# Step 2: Install FFTW
+# Step 2: Install pyFFTW
 
 `FFTW` is the Fastest-Fourier Transform in the West library, which accelerates `zorro` by almost 400 % compared to `Scipy`'s FFTpack.  `pyFFTW` is a simple Python binding around `FFTW` that `zorro` uses.  
 
@@ -48,9 +48,17 @@ Install FFTW itself.
 
 If you don't have `brew` installed on MacOSX ask Google how to do so.
 
+***
+
+
+After installing `fftw` you can install `pyfftw` as follows:
+
+`pip install pyfftw`
+
+
 ###Windows
 
-On Windoes systems, we recommend downloading the pyFFTW installer from Christoph Gohlke:
+On Windows systems, we recommend downloading the pyFFTW installer from Christoph Gohlke:
 
 http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyfftw
 
