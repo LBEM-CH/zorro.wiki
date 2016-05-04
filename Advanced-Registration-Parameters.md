@@ -1,10 +1,16 @@
-Zorro has a large number of options because it is designed to work for a wide variety of applications.  Hence it often may need to be tweaked for your particular application. We have tried to keep the overall complexity of running the software to a minimum, but flexibility generally makes unavoidable demands on complexity.
+Zorro has a large number of options because it is designed to work for a wide variety of applications.  Hence it often may need to be tweaked for your particular application. For cryo-TEM Zorro is automatically optimized and the amount of user input is minimal.  
 
-### FFTW Interface
+### Image Padding
 
-`fftw_effort` can be `FFTW_ESTIMATE`, `FFTW_MEASURE`, or `FFTW_PATIENT`.  We've had some bugs with `FFTW_PATIENT` and power-of-two size Fourier transforms, so we recommend the default `FFTW_MEASURE`.
+`shapePadded` is the shape to pad each image with zeros to.  Typically for a Gatan K2 with 3838 x 3710 pixels we pad to 4096 x 4096 as this is a 'fast' dimension.  For other image dimensions, roughly a 15 % increase in each image dimension is appropriate.  
 
-`wisdom_file` points to a pickle file (e.g. `\mnt\cache\my_plans.pkl`). FFTW literally measures the speed of different algorithms and picks the best one; this is the planning process. It's important to do the planning while the computer is idle or the plan may be very bad.
+`fouCrop` gives the shape the Fourier transformed images are cropped to before the inverse Fourier transforms 
+
+### Registration options
+
+
+
+
 
 `n_threads` How many threads to run `numexpr` and `pyfftw` with. Normally we pick the number of physical cores, and ignore whether a computer has hyperthreading or not.  Often two processes running simultaneously is the most efficient approach.
 
@@ -33,9 +39,6 @@ Zorro differs from most image alignment software in that it defaults to a multi-
 * `maxShift` allows one to limit the maximum radius to which each frame shift can be.  This can improve stability a bit, and speed a bit, and is highly recommended when `saveC` is `True` to conserve memory.  It only applies up to `diagWidth`. For crystalline specimens `maxShift` should be around half of the lattice spacing and `preShift` should be `True`.  `preShift` shifts the mask that is `maskShift` to be centered over the previous frame-to-frame shift. `preShift` is not recommended for very noisy data (i.e. cryo-TEM).  
 
 
-### Global Error Minimizer of Over-determined Translations
-
-I.e. the weighting strategy. Not every frame-to-frame correlation is equally reliable compared to the rest, so the preferred mode for Zorro is to estimate the ratio of the correlation peak to the noise in the correlation background, and use that as the Figure of Merit for the "goodness" of each correlation.
 `weightMode = ` 
 * `corr` uses the raw correlation scores as weights
 * `norm` normalizes the raw correlation scores to `[0,1]`.  This is equivalent to subtracting the smallest correlation score from all values
@@ -61,13 +64,12 @@ Applying a filter to the correlation map itself can enhance stability of the tra
 `BfiltType` is the name of the filter used by `util.apodization` to construct a `fourier` filter.
 
 
-### Information Reduction
+### FFTW Interface
 
-IR is a euphemism for binning of images, which speeds calculations significantly but deletes information and hence typically worsens alignment accuracy. 
+`fftw_effort` can be `FFTW_ESTIMATE`, `FFTW_MEASURE`, or `FFTW_PATIENT`.  We've had some bugs with `FFTW_PATIENT` and power-of-two size Fourier transforms, so we recommend the default `FFTW_MEASURE`.
 
-* `
-There is also an option to bin the cross-correlation itself before 
-This is 
+`wisdom_file` points to a pickle file (e.g. `\mnt\cache\my_plans.pkl`). FFTW literally measures the speed of different algorithms and picks the best one; this is the planning process. It's important to do the planning while the computer is idle or the plan may be very bad.
 
+### Cluster options
 
-
+See: 
