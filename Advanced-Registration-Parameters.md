@@ -2,17 +2,20 @@ Zorro has a large number of options because it is designed to work for a wide va
 
 ### Image Padding
 
-`shapePadded` is the shape to pad each image with zeros to.  Typically for a Gatan K2 with 3838 x 3710 pixels we pad to 4096 x 4096 as this is a 'fast' dimension.  For other image dimensions, roughly a 15 % increase in each image dimension is appropriate.  
+`shapePadded` is the shape to pad each image with zeros to.  Typically for a Gatan K2 with `3838 x 3710` pixels we pad to `4096 x 4096` as this is a 'fast' dimension (being a power of the smallest prime number).  For other image dimensions, roughly a 15 % increase in each image dimension is appropriate. Images with high signal-to-noise ratio can use the `util.edge_mask` function instead of being padded.
 
-`fouCrop` gives the shape the Fourier transformed images are cropped to before the inverse Fourier transforms 
+`fouCrop` gives the shape the Fourier transformed images are cropped to before the inverse Fourier transforms.  This has a large impact on speed and registration precision.  Generally we like to crop to permit the first inter-atomic spacing ring (~ 0.35 nm) into the cropped Fourier space, which is usually `3072 x 3072`, or perhaps less at higher magnifications.
 
 ### Registration options
 
+`alignMode` is typically 'diag' and should be 4-6, depending on how fast the cross-correlations deteriorate with dose.  
+* `'first'` is a conventional template-matching, using the first image in the stack as the template
+* `'tri'` aligns each image to every other image
+* `'diag'` aligns each image to `diagWidth` number of 
+* `'auto'` is sort of like `diag` but automatically stops itself when the calculated peak significance drops below the `peaksigThres` score, or when it exceeds `autoMax`. This mode is not especially reliable at present and is not recommended.
 
 
 
-
-`n_threads` How many threads to run `numexpr` and `pyfftw` with. Normally we pick the number of physical cores, and ignore whether a computer has hyperthreading or not.  Often two processes running simultaneously is the most efficient approach.
 
 ### Masked intensity-Normalized Cross-Correlation
 
@@ -31,11 +34,7 @@ _Merits of subpixel alignment:_ All subpixel alignment methods will change the h
 ### Multi-reference mode
 
 Zorro differs from most image alignment software in that it defaults to a multi-reference approach, i.e. it tries to minimize the impact of noise in images by aligning each image to multiple images and minimizing the error of the resulting set of equations. 
-`triMode = `
-* `'first'` is a conventional template-matching, using the first image in the stack as the template
-* `'tri'` aligns each image to every other image
-* `'diag'` aligns each image to `diagWidth` number of 
-* `'auto'` is sort of like `diag` but automatically stops itself when the calculated peak significance drops below the `peaksigThres` score, or when it exceeds `autoMax`. This is the preferred mode for cryo-TEM.
+
 * `maxShift` allows one to limit the maximum radius to which each frame shift can be.  This can improve stability a bit, and speed a bit, and is highly recommended when `saveC` is `True` to conserve memory.  It only applies up to `diagWidth`. For crystalline specimens `maxShift` should be around half of the lattice spacing and `preShift` should be `True`.  `preShift` shifts the mask that is `maskShift` to be centered over the previous frame-to-frame shift. `preShift` is not recommended for very noisy data (i.e. cryo-TEM).  
 
 
@@ -73,3 +72,6 @@ Applying a filter to the correlation map itself can enhance stability of the tra
 ### Cluster options
 
 See: 
+[Insert link]
+
+`n_threads` How many threads to run `numexpr` and `pyfftw` with. Normally we pick the number of physical cores, and ignore whether a computer has hyperthreading or not.  Often two processes running simultaneously is the most efficient approach.
