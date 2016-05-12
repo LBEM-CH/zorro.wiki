@@ -4,12 +4,16 @@
 
 
 TO DO
-[Screenshot]
-[Explain the sidebar]
-[Explain the processing options]
-[Explain the Plotting options]
-[Live view]
 
+[Screenshot]
+
+[Explain the sidebar]
+
+[Explain the processing options]
+
+[Explain the Plotting options]
+
+[Live view]
 
 Embed screenshots.
 
