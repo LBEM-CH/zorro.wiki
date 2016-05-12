@@ -17,9 +17,9 @@ Passing the input stack name on the command line is _optional_ as it may also be
 
 Navigate to a suitable directory (typically where you want the output directory to be) and run:
 
-`> automator`
+`> automator &`
 
-
+The `&` runs automator as a background process.
 
 
 
