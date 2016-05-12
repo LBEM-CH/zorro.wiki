@@ -1,5 +1,18 @@
 `Automator` is a graphical user interface (GUI) that controls a daemon (`zorroSkulkManager`) which watches an input directory for new `.dm4` files and automatically processes them.  Incidentally a skulk is a group of foxes; Zorro means fox in Spanish. Essentially it acts as a pipeline from a microscope image stack acquisition computer (in our case a Gatan computer running Latitude-Single Particle in GMS3.0) to a cluster, or less ideally a powerful workstation, where the resulting image stacks are registered, filtered, the CTF fitted, and the resulting image data and metadata outputted in a format suitable for immediate Relion processing.
 
+# Using Automator
+
+
+TO DO
+[Screenshot]
+[Explain the sidebar]
+[Explain the processing options]
+[Explain the Plotting options]
+[Live view]
+
+
+Embed screenshots.
+
 # Configuration of the computer running Zorro Automator
 
 ### Write permissions on fast SSD storage for Acquisition Computer
@@ -34,13 +47,7 @@ Add the mode to the display 'VNC-0'
 Change the output mode
 `xrandr --ouput VNC-0 --mode 2560x1600_59.90`
 
-# Using Automator
 
 
 
-TO DO
-
-Embed screenshots.
-
-Emphasize the need to take a movie of vacuum to establish the base peak significance threshold.
 
