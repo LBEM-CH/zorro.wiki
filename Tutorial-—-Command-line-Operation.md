@@ -15,7 +15,7 @@ Passing the input stack name on the command line is _optional_ as it may also be
 
 ###IMS command-line
 
-IMS is a wrapper for Matplotlib that can display `.dm4`, `.mrcs`, and `.mrc` files quickly.  IMS shows individual frames in the 3D image (dimensions organized as [z,x,y]).  IMS was written by Ondrej Madula.  
+IMS is a wrapper for Matplotlib that can display `.dm4`, `.mrcs`, and `.mrc` files quickly.  IMS shows individual frames in the 3D image (dimensions organized as [z,x,y]).  IMS was written by Ondrej Mandula.  
 
 `> ims my_file.mrc`
 
