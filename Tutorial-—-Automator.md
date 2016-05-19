@@ -2,10 +2,9 @@
 
 # Using Automator
 
+[[images/Automator_SS.png]]
 
-TO DO
-
-[Screenshot]
+The Automator interface consists of a control sidebar on the left and six changeable plot functions.  
 
 [Explain the sidebar]
 
