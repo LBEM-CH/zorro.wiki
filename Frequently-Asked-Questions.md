@@ -15,8 +15,7 @@ In masks can be designed in-advance for segmented detectors, beamstops, and othe
 ### How can the result be computed faster?
 
 1. Use a `fouCrop` value.  `UnBlur` for example automatically Fourier crops your Fourier spectra to `[1024,1024]`.  In general, `zorro` is better at dealing with high-frequency information.  We typically use `fouCrop = [3072,3072]` which at a magnification of about x30k on a Gatan K-2 still permits the carbon and ice  rings to contribute to the alignment.
-2. Use 'auto' with a correlation-threshold to limit the number of images that are correlated to significant ones, or 'diag' with diagWith = 5 or so. For movies with large frame counts this can reduce the problem size greatly.
-3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier', as they are faster.  
-4. Use a cluster environment.
-5. Turn off things such as dose filtering and `CTFFIND4`.
-6. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve multithreading and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr` virtual machine. 
+3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier'), as they are faster and tend to generate fewer artifacts.  
+4. Use a cluster environment with a very short queue so Zorro can sneak in jobs onto idle nodes.
+5. Turn off options such as dose filtering and `CTFFIND4` and file compression.
+6. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve file IO load, multi-threading, and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr3` virtual machine. 
