@@ -6,15 +6,57 @@
 
 The Automator interface consists of a control sidebar on the left and six changeable plot functions.  
 
-[Explain the sidebar]
+###Configuration 
 
-[Explain the processing options]
 
-[Explain the Plotting options]
+###Stack browser
 
-[Live view]
+The stack browser shows all the image stacks in the input or output directories. Double-click the file to make it active, for both the plot frames and the controls button bar. The color of the name indicates its status:
 
-Embed screenshots.
+yellow - new file
+red - ready for processing (in the queue)
+blue - processing
+green - finished
+
+When files are finished their extension will change from `.dm4` to `.dm4.log` or `.mrc` to `.mrc.log`, indicating that the Zorro log file now is the representation.  All paths are stored relative to this log file, if you wish to move the data in the future.
+
+###Controls button bar
+
+
+
+###Plot frames
+
+[[images/application-resize.png]] Pops-out a new plot in its own window which may be maximized, to better view the plot.  
+
+[[images/monitor-live.png]] The _live view_ button controls whether the plots are rendered on-the-fly, or if saved `.png` files on disk are used. This can cause a large performance penalty when used with full-size output images.  However, many of the interactive functions only work in live mode.
+
+[[images/color.png]] Cycles the colormap for image and matrix type plots from grayscale to jet to gnuplots.  
+
+[[images/colorbar.png]] Toggles when a colorbar (i.e. z-axis) is shown on image-style plots.  
+
+[[images/magnifier-zoom-in.png]] Zooms in on live plots.
+
+[[images/magnifier-zoom-in.png]] Zooms out on live plots.
+
+[[images/boxes.png]] Toggles whether to display particle boxes or not if particles have been picked for the current micrograph.
+
+[[images/logscale.png]] Toggles whether to use log scaling for images.  Recommended for diffraction and Fourier transformed data, to increase the dynamic range.  
+
+[[images/histogram.png]] Toggles whether to use histogram-normalized contrast limits for images or not.  Otherwise the image min-max is used. The spinbox to the right controls the order of magnitude of the histogram cutoff, so `-3` is `1.0E-3`.  
+
+For image stacks, [[images/arrow.png]] and [[arrow-180.png]] controls the image index, shown by the edit box in-between the two buttons.
+
+Finally the combination box on the far-right changes the type of plot used. In general one can simply explore the options, but here are some popular options:
+
+
+
+[TODO: list some major plot types]
+
+
+
+###Judging alignment success
+
+
 
 # Configuration of the computer running Zorro Automator
 
