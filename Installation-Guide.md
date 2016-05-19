@@ -10,7 +10,7 @@ https://www.continuum.io/downloads
 
 #####  Setup PATH environment variable
 
-On linux, the `.profile` file append the environment variable PATH to point to the Anaconda executable, typically
+On linux, in your `~/.profile` file, append the environment variable PATH to point to the Anaconda executable, typically
 
     export PATH = "/opt/anaconda/bin:$PATH"
 
@@ -18,11 +18,11 @@ On MacOSX this should be done by the installer.
 
 ## For Windows
 
-Anaconda is also available for Windows, using the above links for Linux. WinPython is also another good choice:
+Anaconda is also available for Windows, using the above links. WinPython is also another good choice:
 
 https://winpython.github.io/
 
-For Windows, Christoph Gohlke maintains a large repository for scientific Python modules:
+For Windows, Christoph Gohlke maintains a large repository for scientific Python modules that can be used to install dependencies (such as pyFFTW):
 
 http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
