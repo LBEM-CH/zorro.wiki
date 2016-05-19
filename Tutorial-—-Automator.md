@@ -32,7 +32,15 @@ When files are finished their extension will change from `.dm4` to `.dm4.log` or
 
 This button bar in the bottom-left corner controls the entire Automator system or operates on the selected image stacks in the stack browser.  
 
-[[images/go-next.png]] Starts running Automator in automatic mode.  It will search the input directory.  
+[[images/go-next.png]] Starts running Automator in automatic mode, using a `zorroSkulkManager`.  It will poll the input directory every second for new files and automatically process them using the parameters set in the Configuration tabs.
+
+[[images/process-stop.png]] Halts all operations of the `zorroSkulkManager`.  
+
+[[images/boxes.png]] Applies particle picking to all highlighted stacks in the browser using the selected method and parameters.  `cntl-A` will highlight all stacks in the browser.  
+
+[[images/view-refresh.png]] Deletes the results for the selected images and puts them back into the queue with top priority to be reprocessed.  This is useful if you want to test different configuration parameters. `cntl-A` will highlight all stacks in the browser 
+
+[[images/view-refresh.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  
 
 ###Plot frames
 
@@ -73,6 +81,21 @@ Finally the combination box on the far-right changes the type of plot used. In g
 
 # Configuration of the computer running Zorro Automator
 
+### Adding auxiliary programs
+
+Automator can use various auxiliary programs for: particle picking, CTF estimation, and file compression, as part of its pipeline processing.  The end goal of the Zorro pipeline is to generate extracted particle stacks ready for 2-D classification in `Relion` or other single particle reconstruction software.  They must be found in your system path (i.e `echo $PATH` on Linux systems). 
+
+The currently supported  auxiliary programs are:
+
+* CTFFIND4 as `ctffind`
+* Gautomatch as `gautomatch`
+* Gctf as `gctf` (**TODO**)
+* 7-zip as `7z`
+* lbzip2 as `lbzip2`
+* pigz as `pigz`
+
+TODO: add links to the above programs.
+
 ### Write (delete) permissions on fast SSD storage for (Gatan) Acquisition Computer
 
 _(If you don't understand any of this, talk to your IT department.)_
@@ -89,6 +112,8 @@ Here the credentials file `/etc/cina_automator.cred` has the contents:
 
 ### Using `sshfs` to mount remote 
 
+_(If you don't understand any of this, talk to your IT department.)_
+
 Our cluster systems are not located within our IT domain so we make use of the `sshfs` file system to remotely mount a petabyte system in our `/etc/fstab`:
 
 `<username>@<remote server IP>:/<remote target directory>           /mnt/<mount point>  fuse.sshfs   nobootwait,allow_other,IdentityFile=~/.ssh.id_rsa                  0 0`
@@ -102,6 +127,8 @@ Here `ssh` keys were copied using `ssh-copy-id`. For security reasons you should
 **Note:** `sshfs` has a major performance penalty associated with it. We recommend saving the figures locally in this case.  
 
 ### VNC access to cluster
+
+_(If you don't understand any of this, talk to your IT department.)_
 
 We use a cheap Linux box adjacent to our microscope to act as a VNC terminal to our mini-cluster computer.  
 This box connects to our cluster controller via VNC, which is running on Red-hat Linux.  
