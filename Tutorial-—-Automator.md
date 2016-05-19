@@ -2,9 +2,15 @@
 
 # Using Automator
 
+If you installed `zorro` with `pip` then navigate to where you want your output files to be and then the automator GUI can be started as:
+
+`> automator &`
+
 [[images/Automator_SS.png]]
 
 The Automator interface consists of a control sidebar on the left and six changeable plot functions.  
+
+Automator uses `.ini` files to save its current configuration.  If there is one (_and only one_) `.ini` file in the current working directory, then it will be loaded on startup. Initialization files can be manually saved and loaded by the user in `Files->Save config` and `Files->Load config`.  
 
 ###Folder locations
 
@@ -12,7 +18,9 @@ The first task before you can run Automator is to set the pathing for where inpu
 
 [[images/FolderLocs_SS.png]]
 
+The input directory is usually for us a `cifs` folder mounted on our Gatan control computer where `SerialEM` or `Gatan Microscopy Suite` save the output stacks to.  This directory is polled by Automator when it is running.  Having write permissions on this folder to delete stacks once they are moved is helpful to avoid filling up the 
 
+The output directory is where the `.log` files are placed.  All other output files are stored with paths relative to the `.log` file, so this is essentially 
 
 ###Configuration 
 
