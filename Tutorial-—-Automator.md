@@ -24,7 +24,9 @@ The output directory is where the `.log` files are placed.  All other output fil
 
 ###Configuration 
 
-**TODO**
+The configuration tabs work like an accordion in that the user clicks the headers to see the various tool boxes of parameters.  For specific advice on which parameters are best see:
+
+https://github.com/C-CINA/zorro/wiki/Advanced-Registration-Parameters
 
 ###Stack browser
 
