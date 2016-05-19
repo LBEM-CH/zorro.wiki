@@ -40,7 +40,7 @@ This button bar in the bottom-left corner controls the entire Automator system o
 
 [[images/view-refresh.png]] Deletes the results for the selected images and puts them back into the queue with top priority to be reprocessed.  This is useful if you want to test different configuration parameters. `cntl-A` will highlight all stacks in the browser 
 
-[[images/view-refresh.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  
+[[images/user-trash.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  Deleted stacks cannot be recovered.  We generally use this for completely broken stacks, or when `ctffind4` fails.
 
 ###Plot frames
 
@@ -93,6 +93,8 @@ The currently supported  auxiliary programs are:
 * 7-zip as `7z`
 * lbzip2 as `lbzip2`
 * pigz as `pigz`
+
+where the `code` indicates the expected name of the executable function.
 
 TODO: add links to the above programs.
 
