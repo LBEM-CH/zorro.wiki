@@ -79,16 +79,21 @@ For image stacks, [[images/arrow.png]] and [[images/arrow-180.png]] controls the
 
 Finally the combination box on the far-right changes the type of plot used. In general one can simply explore the options, but here are some popular options:
 
-
-
-[TODO: list some major plot types]
-
-
+* Drift: gives the frame translations with error bars as precision estimates.
+* Drift error: gives the error (clustering) of the frames.  The provided mean values do not include weighting so may not reflect the actual precision of the result.
+* CTFFIND4 Diagnostic: shows the output of CTFFIND4 plus some additional annotations.
+* Image Sum: The sum of all aligned frames
+* Dose-filtered image sum: The sum of aligned frames, with per-frame Gaussian filtering applied using the approach outlined in _UnBlur_.
+* Fourier mag: Fourier transformed magnitude (absolute values).  Use log-scaling.
+* Polar Fourier mag: The Fourier magnitude polar transformed, which makes it easier to see astigmatism in the Thon rings (which are not straight when astigmatism is present).
 
 ###Judging alignment success
 
-[TODO]
-
+* Did CTF fitting work?  This is usually the weakest link, and there's no point in particle picking if the CTF parameter of the particles cannot be estimated.  Look at the correlation coefficient and the maximum fit resolution values.
+* Drift: Does it follow a trajectory?  Are the error bars larger than the drift?  
+* Drift error: Because weighting is not applied here, high pixel errors may not be indicative of registration success.  However in general, and error > 1.0 pix is a failure and < 0.33 pix is successful, for cryo-TEM.  For materials science often the pixel error is 1/16th of a pixel.
+* Logistics plot: This is the most useful plot to evaluate success but also the hardest to understand. The weighting curve should be roughly orthogonal to the scattered data, such that scatter points that have high error (> 1.0 pix) are deweighted to nothing. See the Zorro publications to better understand this plot.
+* Dose-filtered sum: Can you see your particles?
 
 # Configuration of the computer running Zorro Automator
 
