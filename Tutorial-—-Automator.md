@@ -6,6 +6,14 @@
 
 The Automator interface consists of a control sidebar on the left and six changeable plot functions.  
 
+###Folder locations
+
+The first task before you can run Automator is to set the pathing for where input stacks to-be-processed are expected to appear, and where you would like the results to be placed. 
+
+[[images/FolderLocs_SS.png]]
+
+
+
 ###Configuration 
 
 
@@ -62,19 +70,36 @@ Finally the combination box on the far-right changes the type of plot used. In g
 
 [TODO]
 
+
 # Configuration of the computer running Zorro Automator
 
-### Write permissions on fast SSD storage for Acquisition Computer
+### Write (delete) permissions on fast SSD storage for (Gatan) Acquisition Computer
 
-(If your IT department setup the system for you, skip to "Using Automator." If you don't understand any of this, talk to your IT department.) Here we assume you are running `automator` on a Linux install. We prefer Ubuntu 14.04 LTS as of 24-Feb-2016. For automated data collection, the SSD-arrays provided by Gatan will fill-up in less than 24 hours of automated collection. Therefore, `automator` must have write access on the Gatan (or FEI) computer. Forcing write permissions from a Linux-box to a Windows-box is a bit tricky, but this can be accomplished with some complicated CIFS mount settings in `/etc/fstab`.  Here is the example from our system:
+_(If you don't understand any of this, talk to your IT department.)_
+
+Here we assume you are running `automator` on a Linux install. We prefer Ubuntu 14.04 LTS as of 24-Feb-2016. For automated data collection, the SSD-arrays provided by Gatan will fill-up in less than 24 hours of automated collection. Therefore, `automator` must have write access on the Gatan (or FEI) computer. Forcing write permissions from a Linux-box to a Windows-box is a bit tricky, but this can be accomplished with some complicated CIFS mount settings in `/etc/fstab`.  Here is the example from our system:
 
     //gatan01.ethz.ch   /mnt/gatan01   cifs      user,uid=152855,gid=13449,rw,suid,credentials=/etc/cina_automator.cred,rw,file_mode=0770,dir_mode=0770   0 0
 
-We have set the group id (`gid=13449`) to that of our ETH Zurich group ID so all our users have group read-write permissions on the files cina_automator creates on our mini-cluster storage (about 40 TB). The user id (`user=152855`) corresponds to the account of our IT administrator.  
+We have set the group id (`gid=XXX`) to that of our ETH Zurich group ID so all our users have group read-write permissions on the files cina_automator creates on our mini-cluster storage (about 40 TB). The user id (`user=YYY`) corresponds to the account of our IT administrator.  
 
 Here the credentials file `/etc/cina_automator.cred` has the contents:
     username=WORKGROUP/VALUEDGATANCUSTOMER
     password=<some secret word provided by gatan to login>
+
+### Using `sshfs` to mount remote 
+
+Our cluster systems are not located within our IT domain so we make use of the `sshfs` file system to remotely mount a petabyte system in our `/etc/fstab`:
+
+`<username>@<remote server IP>:/<remote target directory>           /mnt/<mount point>  fuse.sshfs   nobootwait,allow_other,IdentityFile=~/.ssh.id_rsa                  0 0`
+
+On Ubuntu/Debian the appropriate pre-requisite repo is 
+
+`sudo apt-get install sshfs`
+
+Here `ssh` keys were copied using `ssh-copy-id`. For security reasons you should have a user on the remote that has no write permissions except to the remote target.  
+
+**Note:** `sshfs` has a major performance penalty associated with it. We recommend saving the figures locally in this case.  
 
 ### VNC access to cluster
 
@@ -95,7 +120,6 @@ Add the mode to the display 'VNC-0'
 `xrandr --addmode VNC-0 2560x1600_59.90`
 Change the output mode
 `xrandr --ouput VNC-0 --mode 2560x1600_59.90`
-
 
 
 
