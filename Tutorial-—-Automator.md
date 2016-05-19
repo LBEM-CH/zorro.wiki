@@ -26,6 +26,8 @@ When files are finished their extension will change from `.dm4` to `.dm4.log` or
 
 ###Plot frames
 
+The plotting functionality is controlled with each of the six frames being independant and customizable.  The configuration of the plot frames is saved with the `.ini` files from `File->Save config`.  
+
 [[images/application-resize.png]] Pops-out a new plot in its own window which may be maximized, to better view the plot.  
 
 [[images/monitor-live.png]] The _live view_ button controls whether the plots are rendered on-the-fly, or if saved `.png` files on disk are used. This can cause a large performance penalty when used with full-size output images.  However, many of the interactive functions only work in live mode.
@@ -44,7 +46,7 @@ When files are finished their extension will change from `.dm4` to `.dm4.log` or
 
 [[images/histogram.png]] Toggles whether to use histogram-normalized contrast limits for images or not.  Otherwise the image min-max is used. The spinbox to the right controls the order of magnitude of the histogram cutoff, so `-3` is `1.0E-3`.  
 
-For image stacks, [[images/arrow.png]] and [[arrow-180.png]] controls the image index, shown by the edit box in-between the two buttons.
+For image stacks, [[images/arrow.png]] and [[images/arrow-180.png]] controls the image index, shown by the edit box in-between the two buttons.
 
 Finally the combination box on the far-right changes the type of plot used. In general one can simply explore the options, but here are some popular options:
 
@@ -56,7 +58,7 @@ Finally the combination box on the far-right changes the type of plot used. In g
 
 ###Judging alignment success
 
-
+[TODO]
 
 # Configuration of the computer running Zorro Automator
 
