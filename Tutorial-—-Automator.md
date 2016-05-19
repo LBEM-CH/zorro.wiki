@@ -22,7 +22,9 @@ When files are finished their extension will change from `.dm4` to `.dm4.log` or
 
 ###Controls button bar
 
+This button bar in the bottom-left corner controls the entire Automator system or operates on the selected image stacks in the stack browser.  
 
+[[images/go-next.png]] Starts running Automator in automatic mode.  It will search the input directory.  
 
 ###Plot frames
 
