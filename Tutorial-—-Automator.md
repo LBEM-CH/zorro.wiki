@@ -20,7 +20,7 @@ The first task before you can run Automator is to set the pathing for where inpu
 
 The input directory is usually for us a `cifs` folder mounted on our Gatan control computer where `SerialEM` or `Gatan Microscopy Suite` save the output stacks to.  This directory is polled by Automator when it is running.  Having write permissions on this folder to delete stacks once they are moved is helpful to avoid filling up the 
 
-The output directory is where the `.log` files are placed.  All other output files are stored with paths relative to the `.log` file, so this is essentially 
+The output directory is where the `.log` files are placed.  All other output files are stored with paths relative to the `.log` file, so this is essentially the root directory for your project.  The subdirectory paths indicate where to put stack sums, aligned stacks (for movie processing), raw stacks (for archiving for future improvements to `zorro`), and the output figures.  These subdirectories can be relative (to the current directory) or real paths.  
 
 ###Configuration 
 
