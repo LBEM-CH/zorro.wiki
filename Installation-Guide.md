@@ -2,6 +2,8 @@
 
 A scientific python distribution, with the `numpy`/`Scipy` stack, is required.  Here we provide some suggestions for Linux/MacOSX and Windows.
 
+Currently only 2.7 is supported but 3.4 should be possible in the near-future.
+
 ### For Linux and MacOSX
 
 Linux and MacOSX come packaged with a Python distribution, but it may not be the easiest path to install the necessary scientific computing modules.  Rather, we recommend the Anaconda Python 2.7 distribution from Continuum.
