@@ -16,6 +16,7 @@ The first task before you can run Automator is to set the pathing for where inpu
 
 ###Configuration 
 
+**TODO**
 
 ###Stack browser
 
