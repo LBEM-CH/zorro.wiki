@@ -21,10 +21,10 @@ The first task before you can run Automator is to set the pathing for where inpu
 
 The stack browser shows all the image stacks in the input or output directories. Double-click the file to make it active, for both the plot frames and the controls button bar. The color of the name indicates its status:
 
-yellow - new file
-red - ready for processing (in the queue)
-blue - processing
-green - finished
+* yellow - new file
+* red - ready for processing (in the queue)
+* blue - processing
+* green - finished
 
 When files are finished their extension will change from `.dm4` to `.dm4.log` or `.mrc` to `.mrc.log`, indicating that the Zorro log file now is the representation.  All paths are stored relative to this log file, if you wish to move the data in the future.
 
