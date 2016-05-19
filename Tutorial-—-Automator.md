@@ -43,39 +43,39 @@ When files are finished their extension will change from `.dm4` to `.dm4.log` or
 
 This button bar in the bottom-left corner controls the entire Automator system or operates on the selected image stacks in the stack browser.  
 
-[[images/go-next.png]] Starts running Automator in automatic mode, using a `zorroSkulkManager`.  It will poll the input directory every second for new files and automatically process them using the parameters set in the Configuration tabs.
+* [[images/go-next.png]] Starts running Automator in automatic mode, using a `zorroSkulkManager`.  It will poll the input directory every second for new files and automatically process them using the parameters set in the Configuration tabs.
 
-[[images/process-stop.png]] Halts all operations of the `zorroSkulkManager`.  
+* [[images/process-stop.png]] Halts all operations of the `zorroSkulkManager`.  
 
-[[images/boxes.png]] Applies particle picking to all highlighted stacks in the browser using the selected method and parameters.  `cntl-A` will highlight all stacks in the browser.  
+* [[images/boxes.png]] Applies particle picking to all highlighted stacks in the browser using the selected method and parameters.  `cntl-A` will highlight all stacks in the browser.  
 
-[[images/view-refresh.png]] Deletes the results for the selected images and puts them back into the queue with top priority to be reprocessed.  This is useful if you want to test different configuration parameters. `cntl-A` will highlight all stacks in the browser 
+* [[images/view-refresh.png]] Deletes the results for the selected images and puts them back into the queue with top priority to be reprocessed.  This is useful if you want to test different configuration parameters. `cntl-A` will highlight all stacks in the browser 
 
-[[images/user-trash.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  Deleted stacks cannot be recovered.  We generally use this for completely broken stacks, or when `ctffind4` fails.
+* [[images/user-trash.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  Deleted stacks cannot be recovered.  We generally use this for completely broken stacks, or when `ctffind4` fails.
 
 ###Plot frames
 
 The plotting functionality is controlled with each of the six frames being independant and customizable.  The configuration of the plot frames is saved with the `.ini` files from `File->Save config`.  
 
-[[images/application-resize.png]] Pops-out a new plot in its own window which may be maximized, to better view the plot.  
+* [[images/application-resize.png]] Pops-out a new plot in its own window which may be maximized, to better view the plot.  
 
-[[images/monitor-live.png]] The _live view_ button controls whether the plots are rendered on-the-fly, or if saved `.png` files on disk are used. This can cause a large performance penalty when used with full-size output images.  However, many of the interactive functions only work in live mode.
+* [[images/monitor-live.png]] The _live view_ button controls whether the plots are rendered on-the-fly, or if saved `.png` files on disk are used. This can cause a large performance penalty when used with full-size output images.  However, many of the interactive functions only work in live mode.
 
-[[images/color.png]] Cycles the colormap for image and matrix type plots from grayscale to jet to gnuplots.  
+* [[images/color.png]] Cycles the colormap for image and matrix type plots from grayscale to jet to gnuplots.  
 
-[[images/colorbar.png]] Toggles when a colorbar (i.e. z-axis) is shown on image-style plots.  
+* [[images/colorbar.png]] Toggles when a colorbar (i.e. z-axis) is shown on image-style plots.  
 
-[[images/magnifier-zoom-in.png]] Zooms in on live plots.
+* [[images/magnifier-zoom-in.png]] Zooms in on live plots.
 
-[[images/magnifier-zoom-in.png]] Zooms out on live plots.
+* [[images/magnifier-zoom-in.png]] Zooms out on live plots.
 
-[[images/boxes.png]] Toggles whether to display particle boxes or not if particles have been picked for the current micrograph.
+* [[images/boxes.png]] Toggles whether to display particle boxes or not if particles have been picked for the current micrograph.
 
-[[images/logscale.png]] Toggles whether to use log scaling for images.  Recommended for diffraction and Fourier transformed data, to increase the dynamic range.  
+* [[images/logscale.png]] Toggles whether to use log scaling for images.  Recommended for diffraction and Fourier transformed data, to increase the dynamic range.  
 
-[[images/histogram.png]] Toggles whether to use histogram-normalized contrast limits for images or not.  Otherwise the image min-max is used. The spinbox to the right controls the order of magnitude of the histogram cutoff, so `-3` is `1.0E-3`.  
+* [[images/histogram.png]] Toggles whether to use histogram-normalized contrast limits for images or not.  Otherwise the image min-max is used. The spinbox to the right controls the order of magnitude of the histogram cutoff, so `-3` is `1.0E-3`.  
 
-For image stacks, [[images/arrow.png]] and [[images/arrow-180.png]] controls the image index, shown by the edit box in-between the two buttons.
+* For image stacks, [[images/arrow.png]] and [[images/arrow-180.png]] controls the image index, shown by the edit box in-between the two buttons.
 
 Finally the combination box on the far-right changes the type of plot used. In general one can simply explore the options, but here are some popular options:
 
