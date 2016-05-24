@@ -17,5 +17,7 @@ In masks can be designed in-advance for segmented detectors, beamstops, and othe
 1. Use a `fouCrop` value.  `UnBlur` for example automatically Fourier crops your Fourier spectra to `[1024,1024]`.  In general, `zorro` is better at dealing with high-frequency information.  We typically use `fouCrop = [3072,3072]` which at a magnification of about x30k on a Gatan K-2 still permits the carbon and ice  rings to contribute to the alignment.
 3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier'), as they are faster and tend to generate fewer artifacts.  
 4. Use a cluster environment with a very short queue so Zorro can sneak in jobs onto idle nodes.
-5. Turn off options such as dose filtering and `CTFFIND4` and file compression.
-6. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve file IO load, multi-threading, and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr3` virtual machine. 
+5. Use Gctf instead of CTFFIND4, and run on the stack sum instead of incoherently on the raw frames.
+6. Turn off options such as dose filtering and and file compression.
+7. Do not save an aligned movie (it can be computed later from the `.log` file if needed)
+8. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve file IO load, multi-threading, and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr3` virtual machine. 
