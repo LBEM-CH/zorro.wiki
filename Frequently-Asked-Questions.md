@@ -15,6 +15,7 @@ In masks can be designed in-advance for segmented detectors, beamstops, and othe
 ### How can the result be computed faster?
 
 1. Use a `fouCrop` value.  `UnBlur` for example automatically Fourier crops your Fourier spectra to `[1024,1024]`.  In general, `zorro` is better at dealing with high-frequency information.  We typically use `fouCrop = [3072,3072]` which at a magnification of about x30k on a Gatan K-2 still permits the carbon and ice  rings to contribute to the alignment.
+2. If you just want a semi-live result, use 'fouCrop = [1024,1024]' and a `diagWidth=3` for example, and reprocess the result later with greater values on a cluster environment.
 3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier'), as they are faster and tend to generate fewer artifacts.  
 4. Use a cluster environment with a very short queue so Zorro can sneak in jobs onto idle nodes.
 5. Use Gctf instead of CTFFIND4, and run on the stack sum instead of incoherently on the raw frames.
