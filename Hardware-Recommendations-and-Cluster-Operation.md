@@ -10,5 +10,9 @@ Zorro/Automator is designed to work with automatic data compression using one of
 
 `n_processes` for when using the Zorro skulk manager or Automator, the number of simultaneous processes to launch.  This should in general not be more than two per physical machine.  
 
+### Installation
+
+We've found it necessary to install our Python distribution onto our parallel file system, otherwise the modules `subprocess` and `multiprocessing` tend to be accessed too many times simultaneously and cause many problems.  If you have problems with submissions, or incomplete plots, this is a good sign there's too many simultaneous file accesses.  
+
 ## Cache Storage
 
