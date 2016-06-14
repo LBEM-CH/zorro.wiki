@@ -95,7 +95,7 @@ Finally the combination box on the far-right changes the type of plot used. In g
 * Logistics plot: This is the most useful plot to evaluate success but also the hardest to understand. The weighting curve should be roughly orthogonal to the scattered data, such that scatter points that have high error (> 1.0 pix) are deweighted to nothing. See the Zorro publications to better understand this plot.
 * Dose-filtered sum: Can you see your particles?
 
-# Configuration of the computer running Zorro Automator
+# Configuration of the computer running Zorro Automator (Advanced)
 
 ### Adding auxiliary programs
 
