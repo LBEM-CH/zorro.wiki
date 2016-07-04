@@ -4,7 +4,7 @@ Zorro has a large number of options because it is designed to work for a wide va
 
 `suppressOrigin` is `True` or `False` and tells whether a shift of `[0,0]` should be accepted or not.  Generally this should be `False`. However, if the gain reference is stale, or if a high dose rate (~ 8.0 e/pix/s) has been used the origin may still have a peak.
 
-`diagWidth` is the number of following frames to cross-correlate each frame to, and should be depending on how fast the cross-correlations deteriorate with dose.  
+`diagWidth` is the number of following frames to cross-correlate each frame to, and should be depending on how fast the cross-correlations deteriorate with dose. Typically we use 5 frames in all cases.
 
 `measureCTF` is whether to apply CTFFIND4 to each stack.  `Relion` compatible `_ctffind3.log` files are automatically generated as output.  If `savePNG = True` then the CTFFIND4 diagnostic image will also be generated.  [TODO: add support for GCTF]
 
