@@ -2,11 +2,11 @@
 
 A scientific python distribution, with the `numpy`/`Scipy` stack, is required.  Here we provide some suggestions for Linux/MacOSX and Windows.
 
-Currently only 2.7 is supported but 3.4 should be possible in the near-future.
+Currently Python 2.7 and 3.4 are supported.
 
 ### For Linux and MacOSX
 
-Linux and MacOSX come packaged with a Python distribution, but it may not be the easiest path to install the necessary scientific computing modules.  Rather, we recommend the Anaconda Python 2.7 distribution from Continuum.
+Linux and MacOSX come packaged with a Python distribution, but it may not be the easiest path to install the necessary scientific computing modules. Rather, we recommend the free Anaconda Python 2.7 distribution from Continuum.
 
 https://www.continuum.io/downloads
 
@@ -14,13 +14,13 @@ https://www.continuum.io/downloads
 
 On linux, in your `~/.profile` file, append the environment variable PATH to point to the Anaconda executable, typically
 
-    export PATH = "/opt/anaconda/bin:$PATH"
+    export PATH = "~/anaconda3/bin:$PATH"
 
-On MacOSX this should be done by the installer.
+On MacOSX and Windows this should be done by the installer.
 
 ## For Windows
 
-Anaconda is also available for Windows, using the above links. WinPython is also another good choice:
+Anaconda is also available for Windows, using the above link. WinPython is also another good choice:
 
 https://winpython.github.io/
 
@@ -78,7 +78,9 @@ If the version of PySide is not recent enough (i.e. MacOSX), you may need to ins
 
 `pip install pyside`
 
-See the PySide installation guide for more information: http://pyside.readthedocs.org/en/latest/building/linux.html
+See the PySide installation guide for more information: 
+
+http://pyside.readthedocs.org/en/latest/building/linux.html
 
 # Step 4: Install Zorro
 
