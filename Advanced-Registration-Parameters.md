@@ -6,7 +6,7 @@ Zorro has a large number of options because it is designed to work for a wide va
 
 `diagWidth` is the number of following frames to cross-correlate each frame to, and should be depending on how fast the cross-correlations deteriorate with dose. Typically we use 5 frames in all cases.
 
-`CTFProgram` is whether to apply CTFFIND4 or GCTF to each stack. Optionally 'CTFFDIND4,Sum' or 'GCTF,Sum' operates on the Zorro-generated image sum (and is considerably faster). `Relion` compatible `_ctffind3.log` files are automatically generated as output.  If `savePNG = True` then diagnostic images will also be generated. 
+`CTFProgram` is whether to apply CTFFIND4 or GCTF to each stack. Optionally 'CTFFDIND4,Sum' or 'GCTF,Sum' operates on the Zorro-generated image sum (and is considerably faster). `Relion` compatible `_ctffind3.log` files are automatically generated as output.  If `savePNG = True` then diagnostic images will also be generated.  Results are stored in the `CTFInfo` dictionary. 
 
 `filterMode` is whether a `_zorro_filt.mrc` sum should be created, using per-frame dose-dependant filtering.  The methodology used is ported from `UnBlur`.  Operations are an ordered, command-seperated string.  For example, `'doseNorm,background'` applies first noise-power spectrum normalized dose filtering to an image, followed by fitting and subtraction of a 2D Gaussian to the intensity background.  Valid filter operations are 'dose', 'doseNorm', 'gaussLP', and 'background'
 
