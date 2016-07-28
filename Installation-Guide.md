@@ -68,7 +68,19 @@ Alternatively, it may be built from the Github source:
 
 https://github.com/hgomersall/pyFFTW
 
-# Step 3: Install Zorro
+# Step 3: Install PySide
+
+With Anaconda, PySide may be installed as 
+
+`conda install pyside`
+
+If the version of PySide is not recent enough (i.e. MacOSX), you may need to install PySide from source using pip (which will be slower),
+
+`pip install pyside`
+
+See the PySide installation guide for more information: http://pyside.readthedocs.org/en/latest/building/linux.html
+
+# Step 4: Install Zorro
 
 Install `zorro` using the wheel appropriate to your OS.  With your Python installation bin directory in your system path, start a terminal and type:
 
@@ -84,7 +96,7 @@ https://pypi.python.org/pypi/zorro/
 
 If we have not built a wheel for your OS, then pip will try to compile `zorro` from source.
 
-# Very Optional Step 4: Using Anaconda with EMAN2
+# (Very Optional) Step 5: Using Anaconda with EMAN2
 
 `EMAN2` comes with its own unique Python installation that tries to override the system python executable.  This can be bypassed with some simple changes to the `eman2.bashrc` file, to not use `EMAN2/extlib/bin/python` :
 
