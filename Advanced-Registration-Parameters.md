@@ -20,6 +20,8 @@ Furthermore a mask with arbitrary shape can be applied, for example, if you have
 
 `fouCrop` gives the shape the Fourier transformed images are cropped to before the inverse Fourier transforms.  This has a large impact on speed and registration precision.  Generally we like to crop to permit the first inter-atomic spacing ring (~ 0.35 nm) into the cropped Fourier space, which is usually `3072 x 3072`, or perhaps less at higher magnifications.
 
+`shapeBinned` allows the images to be cropped prior to processing, which by default is done with Fourier cropping.  If `shapeBinned = None` no binning will be performed.  This is intended for use with super-resolution data.
+
 ### Registration options
 
 `alignMode` is typically 'diag'.
