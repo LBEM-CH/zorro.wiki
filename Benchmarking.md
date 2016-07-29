@@ -7,12 +7,19 @@ Here we present some benchmarks for aligning single particle data consisting of 
 On linux systems, information about the CPU is contained in `/proc/cpuinfo`
 
 Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz CPUs
+
 Number of CPUs: 2
+
 Cores per CPU: 12
+
 Maximum threads per CPU: 24
+
 Total cores: 24
+
 Total threads: 48
+
 Disk: Kingston HyperX PCIe 480 GB SSD (~ 1.1 GB/s read rate)
+
 System RAM: 128 GB
 
 * Case #1: 1 process, 48 threads: 102 s per 40-frame stack
