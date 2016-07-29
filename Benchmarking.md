@@ -21,4 +21,4 @@ System RAM: 128 GB
 * Case #4: 1 process, 24 threads: 105 s per 40 frame-stack
 * Case #5: 2 processes, 12 threads: **67 s per 40 frame-stack**
 
-Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, `Zorro` does not benefit from Hyperthreading.  
+Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from Hyperthreading.  
