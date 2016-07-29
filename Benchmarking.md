@@ -13,9 +13,9 @@ Total threads: 48
 Disk: RAID0 hard drive
 System RAM: 128 GB
 
-Case #1: 1 process, 48 threads: 102 s per 40-frame stack
-Case #2: 2 processes, 24 threads each: 89 s per 40-frame stack
-Case #3: 4 processes, 12 threads each: 221 s per 40-frame stack
-Case #4: 1 process, 24 threads: 105 s per 40 frame-stack
-Case #5: 2 processes, 12 threads: **67 s per 40 frame-stack**
+* Case #1: 1 process, 48 threads: 102 s per 40-frame stack
+* Case #2: 2 processes, 24 threads each: 89 s per 40-frame stack
+* Case #3: 4 processes, 12 threads each: 221 s per 40-frame stack
+* Case #4: 1 process, 24 threads: 105 s per 40 frame-stack
+* Case #5: 2 processes, 12 threads: **67 s per 40 frame-stack**
 
