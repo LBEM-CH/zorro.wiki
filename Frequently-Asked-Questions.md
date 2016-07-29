@@ -22,4 +22,5 @@ In masks can be designed in-advance for segmented detectors, beamstops, and othe
 6. Turn on multiprocessing of plots.  Rendering some of the individual plots takes ~5 s each, so if they are rendered in parallel rather than serially about 30 s can be saved per stack. 
 7. Turn off options such as dose filtering and and file compression.
 8. Do not save an aligned movie (it can be computed later from the `.log` file if needed)
-9. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve file IO load, multi-threading, and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr3` virtual machine. 
+9. Do not use interactive (-i) mode with the Python console.
+10. Our TODO list includes a number of optimizations for the future: 1.) Switch to real -> complex -> real FFTs, which will not be faster but roughly halve the memory requirements; 2.) memory mapped files could also let us greatly improve file IO load, multi-threading, and memory consumption (currently numpy.memmap has some bugs when we tested it). Primarily though we want to release a new and improved `numexpr3` virtual machine. 
