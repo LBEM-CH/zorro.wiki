@@ -29,4 +29,4 @@ Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of th
 * Case 7: 4 processes, 6 threads each, time per stack: 240.462 s
 
 
-When there are too many threads moving too much data between memory and the CPUs, the performance of Zorro drops of.  Here we see 1.5 processes per physical CPU being an ideal compromise between file I/O-bound and CPU-bound steps. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from Hyperthreading.  
+When there are too many threads moving too much data between memory and the CPUs, the performance of Zorro drops of.  Here we see 1.5 processes per physical CPU being a compromise between file I/O-bound and CPU-bound steps. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from Hyperthreading.  
