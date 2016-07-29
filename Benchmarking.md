@@ -12,7 +12,7 @@ Cores per CPU: 12
 Maximum threads per CPU: 24
 Total cores: 24
 Total threads: 48
-Disk: RAID0 hard drive
+Disk: Kingston HyperX PCIe 480 GB SSD (~ 1.1 GB/s read rate)
 System RAM: 128 GB
 
 * Case #1: 1 process, 48 threads: 102 s per 40-frame stack
