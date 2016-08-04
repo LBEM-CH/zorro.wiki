@@ -40,7 +40,7 @@ First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
 i.e. Download and untar, for example in `/tmp`:
 
     wget http://www.fftw.org/fftw-3.3.5.tar.gz
-   tar -xvf fftw-3.3.5.tar.gz
+    tar -xvf fftw-3.3.5.tar.gz
 
 then compile and install double-precision:
 
