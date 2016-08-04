@@ -30,3 +30,28 @@ Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of th
 
 
 When there are too many threads moving too much data between memory and the CPUs, the performance of Zorro drops of.  Here we see 1.5 processes per physical CPU being a compromise between file I/O-bound and CPU-bound steps. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from Hyperthreading.  
+
+## Optimized Compilation of FFTW Library ##
+
+The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux).  We want both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).
+
+First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
+
+i.e.
+`wget http://www.fftw.org/fftw-3.3.5.tar.gz`
+
+`tar -xvf fftw-3.3.5.tar.gz`
+
+Untar in /tmp, then compile and install double-precision:
+`./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared --with-pic`
+`make clean`
+`make`
+`sudo make install`
+
+You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example.  Then compile and install for single-precision:
+
+`./configure --enable-single --enable-sse --enable-avx --enable-threads --enable-fma --enable-shared --with-pic`
+`make clean`
+`make`
+`sudo make install`
+
