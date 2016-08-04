@@ -34,7 +34,9 @@ http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
 ###For Linux and Mac
 
-Install FFTW itself. Ideally one would compile FFTW from source with all optimizations enabled.  A step-by-step guide is provided at: https://github.com/C-CINA/zorro/wiki/Benchmarking
+Install FFTW itself. Ideally one would compile FFTW from source with all optimizations enabled. The difference between repo FFTWs and a fully optimized one can be up to 200 %.  A step-by-step guide is provided at: https://github.com/C-CINA/zorro/wiki/Benchmarking
+
+To install from a repo:
 
 **For Ubuntu**:
 
