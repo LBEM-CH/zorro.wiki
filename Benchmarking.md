@@ -38,20 +38,28 @@ The various FFTWs available online (in repos) are not necessarily well optimized
 First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
 
 i.e.
+
 `wget http://www.fftw.org/fftw-3.3.5.tar.gz`
 
 `tar -xvf fftw-3.3.5.tar.gz`
 
 Untar in /tmp, then compile and install double-precision:
+
 `./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared --with-pic`
+
 `make clean`
+
 `make`
+
 `sudo make install`
 
 You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example.  Then compile and install for single-precision:
 
 `./configure --enable-single --enable-sse --enable-avx --enable-threads --enable-fma --enable-shared --with-pic`
+
 `make clean`
+
 `make`
+
 `sudo make install`
 
