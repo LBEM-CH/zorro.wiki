@@ -1,8 +1,6 @@
-# Step 1: Install Scientific Python 2.7 Distribution
+# Step 1: Install Scientific Python Distribution
 
-A scientific python distribution, with the `numpy`/`Scipy` stack, is required.  Here we provide some suggestions for Linux/MacOSX and Windows.
-
-Currently Python 2.7 and 3.4 are supported.
+A scientific python distribution, with the `numpy`/`Scipy` stack, is required.  Here we provide some suggestions for Linux/MacOSX and Windows. Currently Python 2.7 and 3.4 are supported.
 
 ### For Linux and MacOSX
 
