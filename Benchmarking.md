@@ -44,7 +44,7 @@ i.e. Download and untar, for example in `/tmp`:
 
 then compile and install double-precision:
 
-    ./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared --with-pic
+    ./configure --enable-sse2 --enable-sse --enable-avx --enable-threads --enable-fma --enable-shared --with-pic
     make clean
     make all -j 8
     sudo make install
