@@ -1,6 +1,6 @@
 For optimal performance, Zorro may be run with multiple processes, with each process handling one image stack, and each Zorro process having some number of threads.  With modern processors and multi-threaded algorithms, often moving data from disk or memory to the CPU is the bounding step, and CPU features such as Hyperthreading can make the optimal distribution of resources non-obvious.   
 
-**The tl;dr is for machines with two Intel processors with Hyperthreading: use 2 processes at once and each process has `n_threads` equal to the half the number of physical cores.  I.e. run one job on each physical processor and ignore Hyperthreading**
+**The tl;dr is when using _Automator_ for machines with two Intel processors with Hyperthreading: use 2 processes at once and each process has `n_threads` equal to the half the number of physical cores.  I.e. run one job on each physical processor and ignore Hyperthreading**
 
 Here we present some benchmarks for aligning single particle data consisting of 40 x 3838 x 3710 image stacks. The file `zorro/scipts/zorro_benchmark.py` was used to generate these results, and can be used for testing on other CPUs. All benchmarks are conducted from a "standing start", which means there is some file I/O collisions when multiple processes are used. Each process does have its own separate file on disk, however.   
 
