@@ -24,6 +24,7 @@ Using hyper-threading:
 * Case 1: 2 processes, 24 threads each, time per stack: 85.477 s, CPU usage: 3685.45 %, maximum Memory 32.76 GB
 * Case 2: 3 processes, 16 threads each, time per stack: 59.863 s, CPU usage: 3685.07 %, maximum Memory 41.40 GB
 * Case 3: 4 processes, 12 threads each, time per stack: 48.768 s, CPU usage: 3793.13 %, maximum Memory 52.01 GB
+
 Avoiding hyper-threading:
 * Case 4: 1 processes, 24 threads each, time per stack: 101.718 s, CPU usage: 1845.93 %, maximum Memory 23.60 GB
 * Case 5: 2 processes, 12 threads each, time per stack: 58.986 s, CPU usage: 2214.42 %, maximum Memory 32.22 GB
@@ -34,11 +35,11 @@ Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise 
 
 [[images/Benchmark_Np2_Nt12.png]]
 
-Figure: Benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk. Three main stages are evident: file loading, cross-correlation computation, and then shift optimization.
+Figure: Example of benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk. Three main stages are evident: file loading, cross-correlation computation, and then shift optimization.
 
 [[images/perCPU_Np2_Nt12.png]]
 
-Figure: Per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %, but because of overclocking usage exceeds that value.  
+Figure: Example of per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %, but because of overclocking usage exceeds that value.  
 
 ## Optimized Compilation of FFTW Library ##
 
