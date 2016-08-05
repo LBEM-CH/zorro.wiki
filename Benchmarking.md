@@ -1,8 +1,8 @@
 For optimal performance, Zorro may be run with multiple processes, with each process handling one image stack, and each Zorro process having some number of threads.  With modern processors and multi-threaded algorithms, often moving data from disk or memory to the CPU is the bounding step, and CPU features such as Hyperthreading can make the optimal distribution of resources non-obvious.   
 
-**The tl;dr is when using _Automator_ on machines with two Intel processors with Hyperthreading: use 2 processes at once and each process has `n_threads` equal to the half the number of physical cores.  I.e. run one job on each physical processor and ignore Hyperthreading**
+**The tl;dr is when using _Automator_ on machines with two Intel processors with Hyperthreading: use 2-3 processes at once and split the `n_threads` equal to the number of physical cores divided by the number of processes. I.e. run one job on each physical processor and ignore Hyperthreading**
 
-Here we present some benchmarks for aligning single particle data consisting of 40 x 3838 x 3710 image stacks. The file `zorro/scipts/zorro_benchmark.py` was used to generate these results, and can be used for testing on other CPUs. All benchmarks are conducted from a "standing start", which means there is some file I/O collisions when multiple processes are used. Each process does have its own separate file on disk, however.   
+Here we present some benchmarks for aligning single particle data consisting of 40 x 3838 x 3710 image stacks (2.27 GB). The file `zorro/scipts/zorro_benchmark.py` was used to generate these results, and can be used for testing on other CPUs. All benchmarks are conducted from a "standing start", which means there is some file I/O collisions when multiple processes are used. Each process does have its own separate file on disk, however.   
 
 On linux systems, information about the CPU is contained in `/proc/cpuinfo`
 
@@ -19,17 +19,18 @@ Test machine:
 
 Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of threads is 2 x 12 x 2 = 48. 
 
-* Case 0: 1 processes, 48 threads each, time per stack: 99.721 s
-* Case 1: 2 processes, 24 threads each, time per stack: 78.520 s
-* Case 2: 3 processes, 16 threads each, time per stack: 58.777 s
-* Case 3: 4 processes, 12 threads each, time per stack: 212.723 s
-* Case 4: 1 processes, 24 threads each, time per stack: 98.512 s
-* Case 5: 2 processes, 12 threads each, time per stack: 57.180 s
-* Case 6: 3 processes, 8 threads each, time per stack: **48.202 s**
-* Case 7: 4 processes, 6 threads each, time per stack: 240.462 s
+Using hyper-threading:
+* Case 0: 1 processes, 48 threads each, time per stack: 106.487 s, CPU usage: 1818.66 %, maximum Memory 23.80 GB
+* Case 1: 2 processes, 24 threads each, time per stack: 85.477 s, CPU usage: 3685.45 %, maximum Memory 32.76 GB
+* Case 2: 3 processes, 16 threads each, time per stack: 59.863 s, CPU usage: 3685.07 %, maximum Memory 41.40 GB
+* Case 3: 4 processes, 12 threads each, time per stack: 48.768 s, CPU usage: 3793.13 %, maximum Memory 52.01 GB
+Avoiding hyper-threading:
+* Case 4: 1 processes, 24 threads each, time per stack: 101.718 s, CPU usage: 1845.93 %, maximum Memory 23.60 GB
+* Case 5: 2 processes, 12 threads each, time per stack: 58.986 s, CPU usage: 2214.42 %, maximum Memory 32.22 GB
+* Case 6: 3 processes, 8 threads each, time per stack: 45.020 s, CPU usage: 2230.15 %, maximum Memory 42.51 GB
+* Case 7: 4 processes, 6 threads each, time per stack: 39.909 s, CPU usage: 2345.74 %, maximum Memory 50.89 GB
 
-
-When there are too many threads moving too much data between memory and the CPUs, the performance of Zorro drops of.  Here we see 1.5 processes per physical CPU being a compromise between file I/O-bound and CPU-bound steps. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from Hyperthreading.  
+Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise between file I/O-bound and CPU-bound steps and RAM consumption. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from using hyperthreading to over-subscribe the number of physical cores. Zorro requires approximately 4x the stack size in free RAM.
 
 ## Optimized Compilation of FFTW Library ##
 
