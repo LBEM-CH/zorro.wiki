@@ -18,18 +18,18 @@ The `Automator` GUI is designed to move data across NFS (or CIFS) file shares.  
 
 `files['qsubHeader']` should point to a header that contains all the magic lines that your `qsub` requires. The variables $JOB_NAME, $OUT_NAME, $ERR_NAME, and $N_THREADS will be filled in by Zorro (they are not environment variables).  Ours is as follows:
 \#! /bin/bash
-
-    \#$ -N $JOB_NAME
-    \#$ -l nodes=1,rpn=1,ppr=$N_THREADS
-    \#$ -l membycore=3.6G
-    \#$ -cwd
-    \#$ -S /bin/bash
-    \#$ -o $OUT_NAME
-    \#$ -e $ERR_NAME
-    \#$ -j y
-    \#$ -m ea
-    \#$ -pe hybrid.$N_THREADS $N_THREADS
-    \#$ -q refinement.q
+    \#\! /bin/bash
+    #$ -N $JOB_NAME
+    #$ -l nodes=1,rpn=1,ppr=$N_THREADS
+    #$ -l membycore=3.6G
+    #$ -cwd
+    #$ -S /bin/bash
+    #$ -o $OUT_NAME
+    #$ -e $ERR_NAME
+    #$ -j y
+    #$ -m ea
+    #$ -pe hybrid.$N_THREADS $N_THREADS
+    #$ -q refinement.q
 
     export PATH="/scicore/projects/scicore-p-structsoft/ctf4:/scicore/pfs/scicore-p-structsoft/anaconda2/bin:/scicore/pfs/scicore-p-structsoft/Gctf_v0.50/bin:$PATH"
     export PYTHONPATH="$PYTHONPATH"
