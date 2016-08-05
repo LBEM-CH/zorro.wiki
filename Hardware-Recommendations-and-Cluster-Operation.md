@@ -17,7 +17,8 @@ The `Automator` GUI is designed to move data across NFS (or CIFS) file shares.  
 `n_syncs` is the number of simultaneous synchronization (file copying) jobs to perform at once.  Depending on your network latency, 1-4 is suitable, with more syncs for a high network latency.  If the input and output folders are on the same file system the operation will be a rename rather than a copy.  Because registration and syncing operations are conducted asynchronously in `Automator` it is faster than using serial operation of `Zorro` on large data sets.
 
 `files['qsubHeader']` should point to a header that contains all the magic lines that your `qsub` requires. The variables $JOB_NAME, $OUT_NAME, $ERR_NAME, and $N_THREADS will be filled in by Zorro (they are not environment variables).  Ours is as follows:
-    \#! /bin/bash
+\#! /bin/bash
+
     \#$ -N $JOB_NAME
     \#$ -l nodes=1,rpn=1,ppr=$N_THREADS
     \#$ -l membycore=3.6G
