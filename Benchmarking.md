@@ -38,7 +38,7 @@ Figure: Benchmarking for 2 simultaneous processes of 12 threads each (i.e. full 
 
 [[images/perCPU_Np2_Nt12.png]]
 
-Per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %, but because of overclocking usage exceeds that value.  
+Figure: Per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %, but because of overclocking usage exceeds that value.  
 
 ## Optimized Compilation of FFTW Library ##
 
