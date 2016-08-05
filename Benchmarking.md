@@ -34,7 +34,7 @@ Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise 
 
 [[images/Benchmark_Np2_Nt12.png]]
 
-Figure: Benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk. Three main stages are evident: file loading, cross-correlation computation, and then shift optimization.
+Figure: Benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk. Three main stages are evident: file loading, cross-correlation computation, and then shift optimization.
 
 [[images/perCPU_Np2_Nt12.png]]
 
