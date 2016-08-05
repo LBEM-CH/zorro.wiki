@@ -2,7 +2,7 @@ For optimal performance, Zorro may be run with multiple processes, with each pro
 
 **The tl;dr is when using _Automator_ on machines with two Intel processors with Hyperthreading: use 2-3 processes at once and split the `n_threads` equal to the number of physical cores divided by the number of processes. I.e. run one job on each physical processor and ignore Hyperthreading**
 
-Here we present some benchmarks for aligning single particle data consisting of 40 x 3838 x 3710 image stacks (2.27 GB). The file `zorro/scipts/zorro_benchmark.py` was used to generate these results, and can be used for testing on other CPUs. All benchmarks are conducted from a "standing start", which means there is some file I/O collisions when multiple processes are used. Each process does have its own separate file on disk, however.   
+Here we present some benchmarks for aligning single particle data consisting of 40 x 3838 x 3710 image stacks (2.27 GB). The file `zorro/scipts/zorro_benchmark.py` was used to generate these results, and can be used for testing on other CPUs (Linux-only). All benchmarks are conducted from a "standing start", which means there is some file I/O collisions when multiple processes are used. Each process does have its own separate file on disk, however.   
 
 On linux systems, information about the CPU is contained in `/proc/cpuinfo`
 
