@@ -73,5 +73,4 @@ _Merits of subpixel alignment:_ All subpixel alignment methods will change the h
 
 ### Cluster options
 
-See: 
-[Insert link on wiki]
+See: [Cluster Operation](https://github.com/C-CINA/zorro/wiki/Hardware-Recommendations-and-Cluster-Operation), which also contains information on optimizing for a single host.
