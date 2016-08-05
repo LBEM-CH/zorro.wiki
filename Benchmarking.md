@@ -32,7 +32,7 @@ Avoiding hyper-threading:
 
 Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise between file I/O-bound and CPU-bound steps and RAM consumption. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from using hyperthreading to over-subscribe the number of physical cores. Zorro requires approximately 4x the stack size in free RAM.
 
-
+[[images/Benchmark_Np2_Nt12.png]]
 
 ## Optimized Compilation of FFTW Library ##
 
