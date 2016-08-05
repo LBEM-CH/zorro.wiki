@@ -18,7 +18,7 @@ The `Automator` GUI is designed to move data across NFS (or CIFS) file shares.  
 
 `files['qsubHeader']` should point to a header that contains all the magic lines that your `qsub` requires. The variables $JOB_NAME, $OUT_NAME, $ERR_NAME, and $N_THREADS will be filled in by Zorro (they are not environment variables).  Ours is as follows:
 
-    #!
+    #! /bin/bash
     #$ -N $JOB_NAME
     #$ -l nodes=1,rpn=1,ppr=$N_THREADS
     #$ -l membycore=3.6G
