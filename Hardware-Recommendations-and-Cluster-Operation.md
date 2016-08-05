@@ -1,8 +1,6 @@
 Zorro/Automator can keep up with automated data collection (approximately 700 x 5.0 GByte image stacks per day when using Latitude-S) if you design your pipeline well.
 
-Zorro/Automator is designed to work with automatic data compression using one of lbzip2/pigz/7z.  All of these are parallelized compression programs that can compress and decompress data quickly. At some point we may go to `blosc` data compression.  Data compression relies on repeated elements, so floating-point data is harder to compress than integers.  **However we don't want to round to the nearest electron on counting detectors because the gain reference normalization will be lost!**  If your data is rounded to the nearest 0.01 of an electron  you can expect compression ratios of about x3.5, which means your data storage costs will be 350 % lower. 
-
-The alternative is to track the gain reference, within the `ImageRegistrator.gainRef` and `ImageRegistrator.files['gainRef']` variables.  In this case `Zorro` will apply the gain reference when loading the data.
+Zorro/Automator can work with automatic data compression using one of lbzip2/pigz/7z.  All of these are parallelized compression programs that can compress and decompress data quickly. At some point we may go to `blosc` data compression. Data compression relies on repeated elements, so floating-point data is harder to compress than integers. **However we don't want to round to the nearest electron on counting detectors because the gain reference normalization will be lost!** One solution is to track the gain reference, within the `ImageRegistrator.gainRef` and `ImageRegistrator.files['gainRef']` variables.  In this case `Zorro` will apply the gain reference when loading the data.
 
 ## Network
 
@@ -13,6 +11,8 @@ The `Automator` GUI is designed to move data across NFS (or CIFS) file shares.  
 `n_threads` How many threads to run `numexpr` and `pyfftw` with. Normally we pick the number of physical cores, and ignore whether a computer has hyperthreading or not, as Zorro is typically either memory- or IO-bound. 
 
 `n_processes` for when using the Zorro skulk manager or Automator, the number of simultaneous processes to launch.  This should in general not be more than two per physical machine.  If operating on a cluster this is the maximum number of jobs that Zorro will have submitted at any one time (so in general you should set this to some number slightly greater than the number of nodes).  
+
+See [Benchmarking](https://github.com/C-CINA/zorro/wiki/Benchmarking) for information on optimization of `n_threads` and `n_processes`.  
 
 `n_syncs` is the number of simultaneous synchronization (file copying) jobs to perform at once.  Depending on your network latency, 1-4 is suitable, with more syncs for a high network latency.  If the input and output folders are on the same file system the operation will be a rename rather than a copy.  Because registration and syncing operations are conducted asynchronously in `Automator` it is faster than using serial operation of `Zorro` on large data sets.
 
