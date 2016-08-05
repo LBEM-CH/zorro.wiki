@@ -10,7 +10,7 @@ The `Automator` GUI is designed to move data across NFS (or CIFS) file shares.  
 
 `n_threads` How many threads to run `numexpr` and `pyfftw` with. Normally we pick the number of physical cores, and ignore whether a computer has hyperthreading or not, as Zorro is typically either memory- or IO-bound. 
 
-`n_processes` for when using the Zorro skulk manager or Automator, the number of simultaneous processes to launch.  This should in general not be more than two per physical machine.  If operating on a cluster this is the maximum number of jobs that Zorro will have submitted at any one time (so in general you should set this to some number slightly greater than the number of nodes).  
+`n_processes` for when using the Zorro skulk manager or Automator, the number of simultaneous processes to launch.  Note that each process has its own RAM. If operating on a cluster this is the maximum number of jobs that Zorro will have submitted at any one time (so in general you should set this to some number slightly greater than the number of nodes).  
 
 See [Benchmarking](https://github.com/C-CINA/zorro/wiki/Benchmarking) for information on optimization of `n_threads` and `n_processes`.  
 
