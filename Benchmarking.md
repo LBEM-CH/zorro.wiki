@@ -33,7 +33,7 @@ When there are too many threads moving too much data between memory and the CPUs
 
 ## Optimized Compilation of FFTW Library ##
 
-The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux).  We want both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).
+The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux).  Zorro requires both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).  Here are step-by-step instructions on how to compile FFTW optimized for your machine.
 
 First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
 
