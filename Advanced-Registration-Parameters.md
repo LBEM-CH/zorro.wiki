@@ -2,7 +2,7 @@ Zorro has a large number of options because it is designed to work for a wide va
 
 ### Basic Options
 
-`suppressOrigin` is `True` or `False` and tells whether a shift of `[0,0]` should be accepted or not.  Generally this should be `False`. However, if the gain reference is stale, or if a high dose rate (~ 8.0 e/pix/s) has been used the origin may still have a peak.
+`suppressOrigin` is `True` or `False` and tells whether a shift of `[0,0]` should be accepted or not.  It can be set to `True` if the gain reference is stale, or if a high dose rate (~ 8.0 e/pix/s) has been used as the origin may still have a peak.
 
 `diagWidth` is the number of following frames to cross-correlate each frame to, and should be depending on how fast the cross-correlations deteriorate with dose. Typically we use 5 frames in all cases.
 
