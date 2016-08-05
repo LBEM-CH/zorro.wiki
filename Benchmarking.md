@@ -20,16 +20,16 @@ Test machine:
 Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of threads is 2 x 12 x 2 = 48. 
 
 Using hyper-threading:
-* Case 0: 1 processes, 48 threads each, time per stack: 106.487 s, CPU usage: 1818.66 %, maximum Memory 23.80 GB
-* Case 1: 2 processes, 24 threads each, time per stack: 85.477 s, CPU usage: 3685.45 %, maximum Memory 32.76 GB
-* Case 2: 3 processes, 16 threads each, time per stack: 59.863 s, CPU usage: 3685.07 %, maximum Memory 41.40 GB
-* Case 3: 4 processes, 12 threads each, time per stack: 48.768 s, CPU usage: 3793.13 %, maximum Memory 52.01 GB
+* Case 0: 1 process, 48 threads, time/stack: 106.487 s, CPU usage: 1818.66 %, max mem: 23.80 GB
+* Case 1: 2 processes, 24 threads, time/stack: 85.477 s, CPU usage: 3685.45 %, max mem: 32.76 GB
+* Case 2: 3 processes, 16 threads, time/stack: 59.863 s, CPU usage: 3685.07 %, max mem: 41.40 GB
+* Case 3: 4 processes, 12 threads, time/stack: 48.768 s, CPU usage: 3793.13 %, max mem: 52.01 GB
 
 Avoiding hyper-threading:
-* Case 4: 1 processes, 24 threads each, time per stack: 101.718 s, CPU usage: 1845.93 %, maximum Memory 23.60 GB
-* Case 5: 2 processes, 12 threads each, time per stack: 58.986 s, CPU usage: 2214.42 %, maximum Memory 32.22 GB
-* Case 6: 3 processes, 8 threads each, time per stack: 45.020 s, CPU usage: 2230.15 %, maximum Memory 42.51 GB
-* Case 7: 4 processes, 6 threads each, time per stack: 39.909 s, CPU usage: 2345.74 %, maximum Memory 50.89 GB
+* Case 4: 1 process, 24 threads, time/stack: 101.718 s, CPU usage: 1845.93 %, max mem: 23.60 GB
+* Case 5: 2 processes, 12 threads, time/stack: 58.986 s, CPU usage: 2214.42 %, max mem: 32.22 GB
+* Case 6: 3 processes, 8 threads, time/stack: 45.020 s, CPU usage: 2230.15 %, max mem: 42.51 GB
+* Case 7: 4 processes, 6 threads, time/stack: 39.909 s, CPU usage: 2345.74 %, max mem: 50.89 GB
 
 Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise between file I/O-bound and CPU-bound steps and RAM consumption. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from using hyperthreading to over-subscribe the number of physical cores. Zorro requires approximately 4x the stack size in free RAM.
 
