@@ -82,6 +82,6 @@ You may also want to set `--prefix=/some/path` if you prefer to install it somew
     prepend-path	PKG_CONFIG_PATH		$root/lib/pkgconfig
 
 
-If you have the Intel C++ Compiler installed, you can compile with it instead and enable some more AVX instructions, e.g. :
+If you have the Intel C++ Compiler installed, you can compile with it instead and enable some more AVX instructions.  Newer versions of GCC (e.g. 5.4) can also compile with all instructions. e.g. :
 
     ./configure --enable-float --enable-threads --enable-sse2 --enable-avx --enable-avx2 --enable-avx512 -enable-fma --enable-shared "CC=icc"
