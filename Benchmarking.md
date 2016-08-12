@@ -43,7 +43,7 @@ Figure: Example of per CPU benchmarking, where each color represents a different
 
 ## Optimized Compilation of FFTW Library ##
 
-The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux).  Zorro requires both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).  Here are step-by-step instructions on how to compile FFTW optimized for your machine.
+The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux, we've found).  Zorro should have access to both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).  Here are step-by-step instructions on how to compile FFTW optimized for your machine.
 
 First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
 
@@ -66,8 +66,16 @@ Then compile and install for single-precision:
     make all -j 8
     sudo make install
 
-You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example. 
+You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example. Our module file contains the following `define`s for example:
 
-If you have the Intel C++ Compiler installed, you can compile with it instead and use some more AVX instructions, e.g. :
+    prepend-path	CPATH		$root/include
+    prepend-path	LD_LIBRARY_PATH		$root/lib
+    prepend-path	LIBRARY_PATH		$root/lib
+    prepend-path	MANPATH		$root/share/man
+    prepend-path	PATH		$root/bin
+    prepend-path	PKG_CONFIG_PATH		$root/lib/pkgconfig
+
+
+If you have the Intel C++ Compiler installed, you can compile with it instead and enable some more AVX instructions, e.g. :
 
     ./configure --enable-float --enable-threads --enable-sse2 --enable-avx --enable-avx2 --enable-avx512 -enable-fma --enable-shared "CC=icc"
