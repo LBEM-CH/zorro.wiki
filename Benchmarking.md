@@ -43,7 +43,7 @@ Figure: Example of per CPU benchmarking, where each color represents a different
 
 ## Optimized Compilation of FFTW Library ##
 
-The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux, we've found).  Zorro should have access to both single and double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).  Here are step-by-step instructions on how to compile FFTW optimized for your machine.
+The various FFTWs available online (in repos) are not necessarily well optimized (especially Red-Hat Linux, we've found).  `pyfftw` should have access to single-, double, and long-double-precision multi-threaded FFTW, compiled with all optimization flags (especially SSE and SSE2).  Here are step-by-step instructions on how to compile FFTW optimized for your machine.
 
 First, download a tarball from www.fftw.org (http://www.fftw.org/download.html)
 
@@ -55,14 +55,20 @@ i.e. Download and untar, for example in `/tmp`:
 then compile and install double-precision:
 
     ./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared 
-    make clean
     make all -j 8
     sudo make install
 
 Then compile and install for single-precision:
 
-    ./configure --enable-single --enable-threads --enable-sse2 --enable-avx --enable-fma --enable-shared
     make clean
+    ./configure --enable-single --enable-threads --enable-sse2 --enable-avx --enable-fma --enable-shared
+    make all -j 8
+    sudo make install
+
+And finally long-double precision:
+
+    make clean
+    ./configure --enable-long-double --enable-threads --enable-fma --enable-shared
     make all -j 8
     sudo make install
 
