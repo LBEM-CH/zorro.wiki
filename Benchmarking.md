@@ -54,15 +54,20 @@ i.e. Download and untar, for example in `/tmp`:
 
 then compile and install double-precision:
 
-    ./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared --with-pic
+    ./configure --enable-sse2 --enable-avx --enable-threads --enable-fma --enable-shared 
     make clean
     make all -j 8
     sudo make install
 
-You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example.  Then compile and install for single-precision:
+Then compile and install for single-precision:
 
-    ./configure --enable-single --enable-sse --enable-avx --enable-threads --enable-fma --enable-shared --with-pic
+    ./configure --enable-single --enable-threads --enable-sse2 --enable-avx --enable-fma --enable-shared
     make clean
     make all -j 8
     sudo make install
 
+You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example. 
+
+If you have the Intel C++ Compiler installed, you can compile with it instead and use some more AVX instructions, e.g. :
+
+    ./configure --enable-float --enable-threads --enable-sse2 --enable-avx --enable-avx2 --enable-avx512 -enable-fma --enable-shared "CC=icc"
