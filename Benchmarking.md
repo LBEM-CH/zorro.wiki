@@ -37,11 +37,11 @@ Here we see 1-2 processes per physical CPU being a rule-of-thumb compromise betw
 
 [[images/Benchmark_Np2_Nt12.png]]
 
-Figure: Example of benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk.
+Figure 1: Example of benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk.
 
 [[images/perCPU_Np2_Nt12.png]]
 
-Figure: Example of per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %.
+Figure 2: Example of per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %.
 
 ## Optimized Compilation of FFTW Library ##
 
