@@ -92,7 +92,11 @@ If you have the Intel C++ Compiler installed, you can compile with it instead an
 
 ## Enabling _Performance_ CPU Frequency Governor ##
 
-Most modern highly parallelized CPUs scale dynamically with load, and almost all operating systems default to a mode that slows CPU clock speed.  Enabling the _performance_ mode can significantly increase the speed of all your processing tasks as there's never any delay in clock speed ramp-up.  For example, on Ubuntu 16.04 LTS one can edit the following file:
+Most modern highly parallelized CPUs scale dynamically with load, and almost all operating systems default to a mode that slows CPU clock speed.  Enabling the _performance_ mode can significantly increase the speed of all your processing tasks as there's never any delay in clock speed ramp-up.  First install cpufreq-utils if it's not already present, e.g. on Ubuntu/Debian,
+
+    sudo apt-get install cpufrequtils
+
+There are many ways to setup the performance governor, but here is a way to ensure that it stays on upon rebooting. On Ubuntu 16.04 LTS one can edit the following file:
 
     gksudo gedit /etc/init.d/ondemand
 
@@ -108,4 +112,4 @@ and insert the script fragment:
         *interactive*)
             ...
 
-Then reboot the machine. There are many other ways to setup the performance governor, but this way does ensure that it stays on upon rebooting.
+Then reboot the machine. 
