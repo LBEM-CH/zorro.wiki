@@ -89,3 +89,24 @@ You may also want to set `--prefix=/some/path` if you prefer to install it somew
 If you have the Intel C++ Compiler installed, you can compile with it instead and enable some more AVX instructions.  Newer versions of GCC (e.g. 5.4) can also compile with all instructions. e.g. :
 
     ./configure --enable-float --enable-threads --enable-sse2 --enable-avx --enable-avx2 --enable-avx512 -enable-fma --enable-shared "CC=icc"
+
+## Enabling _Performance_ CPU Frequency Governor ##
+
+Most modern highly parallelized CPUs scale dynamically with load, and almost all operating systems default to a mode that slows CPU clock speed.  Enabling the _performance_ mode can significantly increase the speed of all your processing tasks as there's never any delay in clock speed ramp-up.  For example, on Ubuntu 16.04 LTS one can edit the following file:
+
+    gksudo gedit /etc/init.d/ondemand
+
+and insert the script fragment:
+
+        read governors < $AVAILABLE
+	case $governors in
+		_*performance*)_
+			_GOVERNOR="performance"_
+			_break_
+			_;;_
+                *interactive*)
+                ...
+
+Then reboot the machine. There are many other ways to setup the performance governor, but this way does ensure that it stays on upon rebooting.
+
+
