@@ -19,7 +19,7 @@ On linux systems, information about the CPU is contained in `/proc/cpuinfo`
 
 Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of threads is 2 x 12 x 2 = 48. 
 
-### Benchmarks as of Zorro 0.6.0
+### Benchmarks as of Zorro 0.6.0 (Python 3.4.5)
 
 Using hyper-threading:
 * 1 proc, 48 threads, time/stack: 85.4 s, CPU usage: 1668 %, max mem: 23.4 GB
