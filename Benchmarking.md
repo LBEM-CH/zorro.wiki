@@ -72,6 +72,10 @@ And finally long-double precision:
     make all -j 8
     sudo make install
 
+If you previously installed `pyFFTW` you should reinstall it,
+
+    pip install -I pyfftw
+
 You may also want to set `--prefix=/some/path` if you prefer to install it somewhere other than the default location, if you don't have `sudo` rights or are using a `module` system, for example. Our module file contains the following `define`s for example:
 
     prepend-path	CPATH		$root/include
