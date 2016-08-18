@@ -98,15 +98,14 @@ Most modern highly parallelized CPUs scale dynamically with load, and almost all
 
 and insert the script fragment:
 
-        read governors < $AVAILABLE
-	case $governors in
-		_*performance*)_
-			_GOVERNOR="performance"_
-			_break_
-			_;;_
-                *interactive*)
-                ...
+    ...
+    read governors < $AVAILABLE
+    case $governors in
+        *performance*)
+            GOVERNOR="performance"
+            break
+            ;;
+        *interactive*)
+            ...
 
 Then reboot the machine. There are many other ways to setup the performance governor, but this way does ensure that it stays on upon rebooting.
-
-
