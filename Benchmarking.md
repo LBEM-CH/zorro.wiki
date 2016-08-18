@@ -6,7 +6,7 @@ Here we present some benchmarks for aligning single particle data consisting of 
 
 On linux systems, information about the CPU is contained in `/proc/cpuinfo`
 
-Test machine:
+###Test machine
 * Dell Precision 7810 workstation
 * Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz CPUs
 * Number of CPUs: 2
@@ -19,27 +19,29 @@ Test machine:
 
 Each of these CPUs have 12 cores and Hyperthreading, so the maximum number of threads is 2 x 12 x 2 = 48. 
 
+### Benchmarks as of Zorro 0.6.0
+
 Using hyper-threading:
-* 1 proc, 48 threads, time/stack: 106.487 s, CPU usage: 1818.66 %, max mem: 23.80 GB
-* 2 procs, 24 threads, time/stack: 85.477 s, CPU usage: 3685.45 %, max mem: 32.76 GB
-* 3 procs, 16 threads, time/stack: 59.863 s, CPU usage: 3685.07 %, max mem: 41.40 GB
-* 4 procs, 12 threads, time/stack: 48.768 s, CPU usage: 3793.13 %, max mem: 52.01 GB
+* 1 proc, 48 threads, time/stack: 85.4 s, CPU usage: 1668 %, max mem: 23.4 GB
+* 2 procs, 24 threads, time/stack: 52.5 s, CPU usage: 2494 %, max mem: 33.8 GB
+* 3 procs, 16 threads, time/stack: 41.1 s, CPU usage: 2230 %, max mem: 44.40 GB
+* 4 procs, 12 threads, time/stack: 34.1 s, CPU usage: 2435 %, max mem: 57.8 GB
 
 Avoiding hyper-threading:
-* 1 proc, 24 threads, time/stack: 101.718 s, CPU usage: 1845.93 %, max mem: 23.60 GB
-* 2 procs, 12 threads, time/stack: 58.986 s, CPU usage: 2214.42 %, max mem: 32.22 GB
-* 3 procs, 8 threads, time/stack: 45.020 s, CPU usage: 2230.15 %, max mem: 42.51 GB
-* 4 procs, 6 threads, time/stack: 39.909 s, CPU usage: 2345.74 %, max mem: 50.89 GB
+* 1 proc, 24 threads, time/stack: 76.3 s, CPU usage: 1172 %, max mem: 32.3 GB
+* 2 procs, 12 threads, time/stack: 41.8 s, CPU usage: 1473 %, max mem: 41.47 GB
+* 3 procs, 8 threads, time/stack: 41.8 s, CPU usage: 1494 %, max mem: 50.48 GB
+* 4 procs, 6 threads, time/stack: 32.2 s, CPU usage: 1746 %, max mem: 59.49 GB
 
-Here we see 1.0-1.5 processes per physical CPU being a rule-of-thumb compromise between file I/O-bound and CPU-bound steps and RAM consumption. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from using hyperthreading to over-subscribe the number of physical cores. Zorro requires approximately 4x the stack size in free RAM.
+Here we see 1-2 processes per physical CPU being a rule-of-thumb compromise between file I/O-bound and CPU-bound steps and RAM consumption. Due to the heavy optimization of CPU cache present in `FFTW` and `numexpr`, Zorro does not benefit from using hyperthreading to over-subscribe the number of physical cores. Zorro requires approximately 4x the stack size in free RAM.
 
 [[images/Benchmark_Np2_Nt12.png]]
 
-Figure: Example of benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk. Three main stages are evident: file loading, cross-correlation computation, and then shift optimization and application.
+Figure: Example of benchmarking for 2 simultaneous processes of 12 threads each (i.e. full physical CPUs).  CPU throttle shows the active overclocking of the Xeon processor, and gives the rate relative to the advertised speed of 2.5 GHz. In our experience file I/O information is not updated in real-time, so the actual file I/O occurred at the start, during stack loading from disk.
 
 [[images/perCPU_Np2_Nt12.png]]
 
-Figure: Example of per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %, but because of overclocking usage exceeds that value.  
+Figure: Example of per CPU benchmarking, where each color represents a different physical core.  Here the maximum usage should be for 24 physical cores, 2400 %.
 
 ## Optimized Compilation of FFTW Library ##
 
