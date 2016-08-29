@@ -86,7 +86,7 @@ http://pyside.readthedocs.org/en/latest/building/linux.html
 
 Install `zorro` using the wheel appropriate to your OS.  With your Python installation bin directory in your system path, start a terminal and type:
 
-`pip install zorro`
+`pip install zorroautomator`
 
 We may also provide `conda` wheels in the future.
 
@@ -94,7 +94,7 @@ We may also provide `conda` wheels in the future.
 
 The PyPi repository for `zorro` may be found here:
 
-https://pypi.python.org/pypi/zorro/
+https://pypi.python.org/pypi/zorroautomator/
 
 If we have not built a wheel for your OS, then pip will try to compile `zorro` from source.
 
