@@ -98,9 +98,9 @@ https://pypi.python.org/pypi/zorroautomator/
 
 If we have not built a wheel for your OS, then pip will try to compile `zorro` from source.
 
-# (Very Optional) Step 5: Using Anaconda with EMAN2
+# (Optional) Step 5: Using Anaconda with EMAN2
 
-`EMAN2` comes with its own unique Python installation that tries to override the system python executable.  This can be bypassed with some simple changes to the `eman2.bashrc` file, to not use `EMAN2/extlib/bin/python` :
+If you are a heavy user of `EMAN2` you may want to modify it to work with a more recent Python installation. `EMAN2` comes with its own unique Python installation that tries to override the system python executable.  This can be bypassed with some simple changes to the `eman2.bashrc` file, to not use `EMAN2/extlib/bin/python` :
 
     export EMAN2DIR=/opt/EMAN2
     export PATH=${EMAN2DIR}/bin:$PATH
