@@ -9,3 +9,5 @@ Zorro may be run in three ways:
 1. Via the Automator GUI.
 1. From the command-line using human-editable configuration files.
 1. From within a Python script as an external package on an existing scientific Python distribution such as Anaconda.
+
+Please see the sidebar for sub-topics.
