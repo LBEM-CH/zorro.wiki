@@ -10,7 +10,21 @@ Yes, otherwise you should use a phase correlation algorithm as they are more com
 
 Masks do not have to be rectangular, but they should preferably be binary (composed of 0s and 1s, although soft masks _are_ possible), reasonably smooth and not have overly small elements. I.e. you can mask out a 100 pixel area in the middle of the image, but masking single pixels will not produce the desired results.  This is due to sampling issues between real-space and reciprocal-space (ringing artifacts). Ideally around 10-20% of your total pixels should be mask pixels to limit the dynamic range issues that can result with single-precision reals ('float32').  
 
-In masks can be designed in-advance for segmented detectors, beamstops, and other apertures/vignettes in the field-of-view and loaded through the interface.
+Masks can be designed in-advance for segmented detectors, beamstops, and other apertures/vignettes in the field-of-view and loaded through the interface.
+
+### Can I import 4-bit/8-bit data from SerialEM?
+
+We offer support for 4-bit MRCs saved with data type `101` as well as 8-bit MRCs.  You must save the appropriate gain reference and point to it (the Automator GUI has a field for this, or set `zorro.ImageRegistrator.files['gainRef']` if you are scripting). Usually we make a folder for each set of raw images associated with a gain reference, and put the gain reference (which can be `.dm4`) in a subfolder, e.g.
+
+`./raw_<date_and_time>/`
+
+and
+
+`./raw_<data_and_time>/gainref/`
+
+### Can I import `SER`/`EMI` files from my FEI microscope?
+
+No but this is on our TODO list.  Python packages such as `hyperspy` can be used to do the image conversions.
 
 ### How can the result be computed faster?
 
