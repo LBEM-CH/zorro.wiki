@@ -10,4 +10,13 @@ Zorro may be run in three ways:
 1. From the command-line using human-editable configuration files.
 1. From within a Python script as an external package on an existing scientific Python distribution such as Anaconda.
 
-Please see the sidebar for sub-topics.
+On Linux, once you have installed it, navigate to a project directory and start the GUI as follows:
+
+`> automator &`
+
+On Windows, the standard output (including errors) are suppressed when you run the `automator` script, so instead open a `IPython` console and type:
+
+`import automator`
+`automator.Automator()`
+
+Please see the sidebar for sub-topics, and if you encounter any errors please open an Issue or send a bug report to `robert.mcleod@unibas.ch` so they can be fixed.
