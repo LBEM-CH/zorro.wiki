@@ -75,4 +75,8 @@ Anaconda will need an additional database package and GUI handles which may be i
 
 `conda install bsddb pyqt pyopengl`
 
-With this, command-line `EMAN2` apps should work normally, as will `iPython`. The `spyder` IDE is in general not very compatible with `EMAN2`, unless you manage to get them both using the same copy of `Qt`. `Sparx` will work with `Spyder`, and some sub-imports can be done from `EMAN2` (i.e. `from eman2 import EMData`). `EMAN`2 and `Sparx` both make widespread use of global imports (such as `from eman2 import *`) which often cause namespace collisions. Often a better solution is to run `bash` scripts for `EMAN2` scripts that you use that call the `source eman2.bashrc` and then call the python script in question.  
+With this, command-line `EMAN2` apps should work normally, as will `iPython`. The `spyder` IDE is in general not very compatible with `EMAN2`, unless you manage to get them both using the same copy of `Qt`. `Sparx` will work with `Spyder`, and some sub-imports can be done from `EMAN2` (i.e. `from eman2 import EMData`). `EMAN`2 and `Sparx` both make widespread use of global imports (such as `from eman2 import *`) which often cause namespace collisions. Often a better solution is to run `bash` scripts for `EMAN2` scripts that you use that call the `source eman2.bashrc` and then call the python script in question.  E.g. in a file called `e2projectmanager.bash`,
+
+    #!/usr/bash -l
+    source eman2.bashrc
+    e2projectmanager.py
