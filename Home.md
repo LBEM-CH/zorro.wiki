@@ -17,6 +17,6 @@ On Linux, once you have installed it, navigate to a project directory and start 
 On Windows, the standard output (including errors) are suppressed when you run the `automator` script, so instead open a `IPython` console and type:
 
     In [1]: import automator
-    In [2]: automator.Automator()`
+    In [2]: automator.Automator()
 
 Please see the sidebar for sub-topics, and if you encounter any errors please open an Issue or send a bug report to `robert.mcleod@unibas.ch` so they can be fixed.
