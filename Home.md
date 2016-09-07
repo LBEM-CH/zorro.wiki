@@ -12,11 +12,11 @@ Zorro may be run in three ways:
 
 On Linux, once you have installed it, navigate to a project directory and start the GUI as follows:
 
-`> automator &`
+    > automator &
 
 On Windows, the standard output (including errors) are suppressed when you run the `automator` script, so instead open a `IPython` console and type:
 
-    import automator
-    automator.Automator()`
+    In [1]: import automator
+    In [2]: automator.Automator()`
 
 Please see the sidebar for sub-topics, and if you encounter any errors please open an Issue or send a bug report to `robert.mcleod@unibas.ch` so they can be fixed.
