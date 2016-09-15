@@ -55,7 +55,7 @@ This button bar in the bottom-left corner controls the entire Automator system o
 
 * [[images/view-refresh.png]] Deletes the results for the selected images and puts them back into the queue with top priority to be reprocessed.  This is useful if you want to test different configuration parameters. `cntl-A` will highlight all stacks in the browser 
 
-* [[images/user-trash.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  Deleted stacks cannot be recovered.  We generally use this for completely broken stacks, or when `ctffind4` fails.
+* [[images/user-trash.png]] Deletes **all** files associated with the selected stack.  A confirmation dialog will pop-up.  Deleted stacks cannot be recovered.  We generally use this for completely broken stacks, or when `ctffind4` fails.  Note that `ctffind4.1` and `gctf` are generally 100 % stable.
 
 ###Plot frames
 
