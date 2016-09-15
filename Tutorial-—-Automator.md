@@ -17,10 +17,11 @@ Automator uses `.ini` files to save its current configuration.  If there is one 
 The first task before you can run Automator is to set the pathing for where input stacks to-be-processed are expected to appear, and where you would like the results to be placed. 
 
 [[images/FolderLocs_SS.png]]
+_This image is out-of-date, but shows the main features of the path interface_
 
-The input directory is usually for us a `cifs` folder mounted on our Gatan control computer where `SerialEM` or `Gatan Microscopy Suite` save the output stacks to.  This directory is polled by Automator when it is running.  Having write permissions on this folder to delete stacks once they are moved is helpful to avoid filling up the 
+The input directory is usually for us a `cifs` folder mounted on our Gatan control computer where `SerialEM` or `Gatan Microscopy Suite` save the output stacks to.  This directory is polled by Automator when it is running.  Having write permissions on this folder to delete stacks once they are moved is helpful to avoid filling up the disk.
 
-The output directory is where the `.log` files are placed.  All other output files are stored with paths relative to the `.log` file, so this is essentially the root directory for your project.  The subdirectory paths indicate where to put stack sums, aligned stacks (for movie processing), raw stacks (for archiving for future improvements to `zorro`), and the output figures.  These subdirectories can be relative (to the current directory) or real paths.  
+Zorro works similar to Relion and similar programs, in that it uses the directory it was started from as the <project> directory and places all files relative to the <project> directory. The relative pathing allows entire projects to be archived and moved between computers without sacrificing portability. The log directory is where the `.zor` log files are placed.  All other output files are stored with paths relative to the `.zor` file, so this is essentially the root directory for your project.  The subdirectory paths indicate where to put stack sums, aligned stacks (for movie processing), raw stacks (for archiving for future improvements to `zorro`), and the output figures.  These subdirectories can be relative (to the current directory) or real paths.  
 
 ###Configuration 
 
@@ -33,11 +34,14 @@ https://github.com/C-CINA/zorro/wiki/Advanced-Registration-Parameters
 The stack browser shows all the image stacks in the input or output directories. Double-click the file to make it active, for both the plot frames and the controls button bar. The color of the name indicates its status:
 
 * yellow - new file
-* red - ready for processing (in the queue)
-* blue - processing
-* green - finished
+* deep pink - file is copying
+* forest green- ready for processing (in the queue)
+* steel blue - processing
+* purple - finished, (waiting on archiving)
+* grey - complete (any archiving)
+* red - error state
 
-When files are finished their extension will change from `.dm4` to `.dm4.log` or `.mrc` to `.mrc.log`, indicating that the Zorro log file now is the representation.  All paths are stored relative to this log file, if you wish to move the data in the future.
+When files are finished their extension will change from `.dm4` to `.dm4.zor` or `.mrc` to `.mrc.zor`, indicating that the Zorro log file now is the representation.  All paths are stored relative to this log file, if you wish to move the data in the future.
 
 ###Controls button bar
 
@@ -112,11 +116,10 @@ The currently supported  auxiliary programs are:
 
 where the `code` indicates the expected name of the executable function.
 
-TODO: add links to the above programs.
 
 ### Write (delete) permissions on fast SSD storage for (Gatan) Acquisition Computer
 
-_(If you don't understand any of this, talk to your IT department.)_
+_(If you don't understand this section, please see your IT department.)_
 
 Here we assume you are running `automator` on a Linux install. We prefer Ubuntu 14.04 LTS as of 24-Feb-2016. For automated data collection, the SSD-arrays provided by Gatan will fill-up in less than 24 hours of automated collection. Therefore, `automator` must have write access on the Gatan (or FEI) computer. Forcing write permissions from a Linux-box to a Windows-box is a bit tricky, but this can be accomplished with some complicated CIFS mount settings in `/etc/fstab`.  Here is the example from our system:
 
@@ -146,7 +149,7 @@ Here `ssh` keys were copied using `ssh-copy-id`. For security reasons you should
 
 ### VNC access to cluster
 
-_(If you don't understand any of this, talk to your IT department.)_
+_(If you don't understand this section, please see your IT department.)_
 
 We use a cheap Linux box adjacent to our microscope to act as a VNC terminal to our mini-cluster computer.  
 This box connects to our cluster controller via VNC, which is running on Red-hat Linux.  
