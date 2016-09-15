@@ -33,7 +33,7 @@ No but this is on our TODO list.  Python packages such as `hyperspy` can be used
 2. If you just want a semi-live result, use 'fouCrop = [1024,1024]' and a `diagWidth=3` for example, and reprocess the result later with greater values on a cluster environment.
 3. Do operations such as subpixel interpolation and B-factor filtering in real-space with convolutions ('lanczos' instead of 'fourier'), as they are faster and tend to generate fewer artifacts.  
 4. Use a cluster environment with a very short queue so Zorro can sneak in jobs onto idle nodes.
-5. Use Gctf or CTFFIND4.1 instead of CTFFIND4.0, and run on the stack sum instead of incoherently on the raw frames. This can save about 40 s per stack, but requires a GPU on the machine.
+5. Use GCTF or CTFFIND4.1 instead of CTFFIND4.0, and run on the stack sum instead of incoherently on the raw frames. This can save about 40 s per stack; GCTF requires a GPU on-board the processing computer.
 6. Turn on multiprocessing of plots. Rendering some of the individual plots takes ~5 s each, so if they are rendered in parallel rather than serially about 30 s can be saved per stack. 
 7. Turn off options such as dose filtering and and file compression.
 8. Do not save an aligned movie (it can be computed later from the `.log` file if needed)
