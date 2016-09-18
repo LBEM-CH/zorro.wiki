@@ -2,7 +2,7 @@
 
 A scientific python distribution, with the `numpy`/`Scipy` stack, is required.  Here we provide some suggestions for Linux.  We test on Ubuntu 16.04 LTS, Redhat 7.0, and CentOS 6.5; other distributions may have their own quirks. Currently Python 2.7 and 3.4 are supported.
 
-Linux distributions come packaged with a Python distribution, but it is not be the easiest path to install the necessary scientific computing modules in the system python. Rather, we recommend the free Anaconda Python 2.7 distribution from Continuum.
+Linux distributions come packaged with a Python distribution. However, it may not be the easiest path to install the necessary scientific computing modules in the system python. Rather, we recommend the free Anaconda Python 2.7 distribution from Continuum.
 
 https://www.continuum.io/downloads
 
