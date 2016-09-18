@@ -8,7 +8,7 @@ https://www.continuum.io/downloads
 
 #####  Setup PATH environment variable
 
-On linux, in your `~/.profile` file, append the environment variable PATH to point to the Anaconda executable, typically
+On linux, in your `~/.profile` file, append the environment variable PATH to point to the Anaconda executables, typically
 
     export PATH = "~/anaconda3/bin:$PATH"
 
