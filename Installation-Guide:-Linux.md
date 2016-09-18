@@ -54,7 +54,7 @@ http://pyside.readthedocs.org/en/latest/building/linux.html
 
 Install `zorro` using the wheel appropriate to your OS. With your Python installation bin directory in your system path, start a terminal and type:
 
-`pip install zorroautomator`
+`pip install -I zorroautomator`
 
 We may provide `conda` wheels in the future.
 
