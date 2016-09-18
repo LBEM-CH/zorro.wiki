@@ -44,7 +44,7 @@ https://pypi.python.org/pypi/PySide/1.2.4
 
 Install `zorro` using the wheel appropriate to your OS.  With your Python installation command prompt:
 
-`pip install zorroautomator`
+`pip install -I zorroautomator`
 
 We may also provide `conda` wheels in the future. The PyPi repository for `zorro` may be found here:
 
