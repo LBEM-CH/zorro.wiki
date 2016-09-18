@@ -107,9 +107,9 @@ Automator can use various auxiliary programs for: particle picking, CTF estimati
 
 The currently supported  auxiliary programs are:
 
-* CTFFIND4 as `ctffind`
+* CTFFIND4.1 as `ctffind`
 * Gautomatch as `gautomatch`
-* Gctf as `gctf` (**TODO**)
+* Gctf as `gctf`
 * 7-zip as `7z`
 * lbzip2 as `lbzip2`
 * pigz as `pigz`
