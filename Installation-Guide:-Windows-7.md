@@ -51,3 +51,38 @@ We may also provide `conda` wheels in the future. The PyPi repository for `zorro
 https://pypi.python.org/pypi/zorroautomator/
 
 If we have not built a wheel for your OS, then pip will try to compile `zorro` from source.
+
+# [Optional] Build Zorro from source on Windows
+
+On Windows for Python 2.7 we use the Windows SDK 7.0 and for Python 3.4 SDK 7.1.  You also need the .NET Framework 3.5 SP1 installed for Python 2.7.
+
+First open a command prompt (the link in the start menu for the SDK is the best choice):
+
+    cmd /e:on /v:on /k
+
+Then activate the SDK for Python 2.7:
+
+    set distutils_use_sdk=1
+    set mssdk=1
+    "c:\program files\microsoft sdks\windows\v7.0\setup\windowssdkver.exe" -q -version:v7.0
+    "c:\program files\microsoft sdks\windows\v7.0\bin\setenv.cmd" /x64 /release
+
+and optionally if you use conda to change your Python environment
+
+    activate py27
+
+If you want to use Python 3.4, you also need the .NET Framework 4.0 installed:
+
+    set distutils_use_sdk=1
+    set mssdk=1
+    "c:\program files\microsoft sdks\windows\v7.0\setup\windowssdkver.exe" -q -version:v7.1
+    "c:\program files\microsoft sdks\windows\v7.0\bin\setenv.cmd" /x64 /release
+
+and optionally if you use conda to change your Python environment
+
+    activate py34
+
+Replace /x64 by /x86 to build for 32-bit python instead of 64-bit python. Ignore the "Missing compiler_cxx fix for MSVCCompiler" error message.
+
+The Scikit-learn wiki page is a valuable resource for compiling on Windows: http://scikit-learn.org/stable/developers/advanced_installation.html#windows
+
