@@ -54,7 +54,7 @@ https://pypi.python.org/pypi/PySide/1.2.4
 
 Install `zorro` using the wheel appropriate to your OS.  At present we do not have access to virtual machines for MacOSX for building so we are not able to provide pre-built binaries.  With your Python installation bin directory in your system path, start a terminal and type:
 
-`pip install zorroautomator`
+`pip install -I zorroautomator`
 
 We may provide `conda` wheels in the future.
 
